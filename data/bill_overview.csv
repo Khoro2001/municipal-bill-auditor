@@ -27,9 +27,9 @@ CPT-05-2026-11,CPT-05,Epping Retail Centre,Epping,retail,CPT,2026-11-01,27338.25
 CPT-06-2026-07,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-07-01,43095.55,43095.55,0.00,ok,A,text,false,
 CPT-06-2026-08,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-08-01,41888.27,41888.27,0.00,ok,A,text,false,
 CPT-06-2026-09,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-09-01,42684.22,42684.22,0.00,ok,A,text,false,
-CPT-06-2026-10,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-10-01,41275.92,41275.92,0.00,ok,A,ocr,false,
+CPT-06-2026-10,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-10-01,41275.92,,0.00,needs_review,A,ocr,true,
 CPT-06-2026-11,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-11-01,42163.16,42163.16,0.00,ok,A,text,false,
-CPT-07-2026-07,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-07-01,32726.31,,0.00,needs_review,A,ocr,true,
+CPT-07-2026-07,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-07-01,32726.31,28893.57,3832.74,overcharged,A,ocr,false,wrong_tariff
 CPT-07-2026-08,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-08-01,33652.99,29290.54,4362.45,overcharged,A,text,false,wrong_tariff
 CPT-07-2026-09,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-09-01,29668.35,27292.35,2376.00,overcharged,A,text,false,wrong_tariff
 CPT-07-2026-10,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-10-01,31033.49,28036.33,2997.16,overcharged,A,text,false,wrong_tariff
@@ -37,7 +37,7 @@ CPT-07-2026-11,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-11-
 CPT-08-2026-07,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-07-01,38858.98,38858.98,0.00,ok,A,text,false,
 CPT-08-2026-08,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-08-01,39543.20,39543.20,0.00,ok,A,text,false,
 CPT-08-2026-09,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-09-01,38251.51,38251.51,0.00,ok,A,text,false,
-CPT-08-2026-10,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-10-01,37462.36,,0.00,needs_review,A,ocr,true,
+CPT-08-2026-10,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-10-01,37462.36,37462.36,0.00,ok,A,ocr,false,
 CPT-08-2026-11,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-11-01,37767.22,36917.22,850.00,overcharged,A,text,false,arithmetic
 CPT-09-2026-07,CPT-09,Durbanville Retail B,Durbanville,retail,CPT,2026-07-01,19889.69,19889.69,0.00,ok,A,text,false,
 CPT-09-2026-08,CPT-09,Durbanville Retail B,Durbanville,retail,CPT,2026-08-01,28006.48,21073.10,6933.38,overcharged,E,ocr,false,estimated_overbilling
@@ -52,7 +52,7 @@ CPT-10-2026-11,CPT-10,Observatory Warehouse C,Observatory,warehouse,CPT,2026-11-
 CPT-11-2026-07,CPT-11,Century City Office Centre,Century City,office,CPT,2026-07-01,35051.27,30216.46,4834.81,overcharged,A,text,false,duplicate_charge
 CPT-11-2026-08,CPT-11,Century City Office Centre,Century City,office,CPT,2026-08-01,28920.27,28920.27,0.00,ok,A,text,false,
 CPT-11-2026-09,CPT-11,Century City Office Centre,Century City,office,CPT,2026-09-01,27127.46,27127.46,0.00,ok,A,ocr,false,
-CPT-11-2026-10,CPT-11,Century City Office Centre,Century City,office,CPT,2026-10-01,28503.94,28503.94,0.00,ok,A,ocr,false,
+CPT-11-2026-10,CPT-11,Century City Office Centre,Century City,office,CPT,2026-10-01,28503.94,,0.00,needs_review,A,ocr,true,
 CPT-11-2026-11,CPT-11,Century City Office Centre,Century City,office,CPT,2026-11-01,26314.62,26314.62,0.00,ok,A,ocr,false,
 CPT-12-2026-07,CPT-12,Tokai Warehouse C,Tokai,warehouse,CPT,2026-07-01,12964.19,12964.19,0.00,ok,A,text,false,
 CPT-12-2026-08,CPT-12,Tokai Warehouse C,Tokai,warehouse,CPT,2026-08-01,13136.32,13136.32,0.00,ok,A,text,false,
@@ -92,8 +92,8 @@ JHB-04-2026-11,JHB-04,Melville Restaurant Court,Melville,restaurant,JHB,2026-11-
 JHB-05-2026-07,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-07-01,90485.95,90485.95,0.00,ok,A,ocr,false,
 JHB-05-2026-08,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-08-01,90817.28,90817.28,0.00,ok,A,ocr,false,
 JHB-05-2026-09,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-09-01,84647.09,83732.28,914.81,overcharged,A,text,false,wrong_season
-JHB-05-2026-10,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-10-01,87093.96,86113.46,980.50,overcharged,A,ocr,false,wrong_season
-JHB-05-2026-11,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-11-01,82480.41,81608.62,871.79,overcharged,A,ocr,false,wrong_season
+JHB-05-2026-10,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-10-01,87093.96,,0.00,needs_review,A,ocr,true,
+JHB-05-2026-11,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-11-01,82480.41,,0.00,needs_review,A,ocr,true,
 JHB-06-2026-07,JHB-06,Parktown Office Centre,Parktown,office,JHB,2026-07-01,102853.79,102853.79,0.00,ok,A,text,false,
 JHB-06-2026-08,JHB-06,Parktown Office Centre,Parktown,office,JHB,2026-08-01,139385.74,101272.52,38113.22,overcharged,E,ocr,false,estimated_overbilling
 JHB-06-2026-09,JHB-06,Parktown Office Centre,Parktown,office,JHB,2026-09-01,134498.66,98632.21,35866.45,overcharged,E,text,false,estimated_overbilling

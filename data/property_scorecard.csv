@@ -1,35 +1,35 @@
 property_id,name,municipality,suburb,use,bills,bills_wrong,billed,overcharge,advisory_savings,disputes_open,credited
-CPT-13,Woodstock Restaurant Centre,CPT,Woodstock,restaurant,5,5,533031.47,226850.42,0,4,33913.00
-JHB-04,Melville Restaurant Court,JHB,Melville,restaurant,5,3,325569.05,209039.61,0,3,0.00
-JHB-03,Parktown Restaurant A,JHB,Parktown,restaurant,5,4,576022.51,160683.84,0,2,71688.47
-JHB-06,Parktown Office Centre,JHB,Parktown,office,5,4,643248.44,143889.76,0,3,38113.22
+CPT-13,Woodstock Restaurant Centre,CPT,Woodstock,restaurant,5,5,533031.47,226850.42,0,3,137316.91
+JHB-04,Melville Restaurant Court,JHB,Melville,restaurant,5,3,325569.05,209039.61,0,2,18527.55
+JHB-03,Parktown Restaurant A,JHB,Parktown,restaurant,5,4,576022.51,160683.84,0,3,26397.53
+JHB-06,Parktown Office Centre,JHB,Parktown,office,5,4,643248.44,143889.76,0,3,35866.45
 CPT-03,Epping Office House,CPT,Epping,office,5,2,198927.85,74590.09,0,2,0.00
 JHB-16,Parktown Retail B,JHB,Parktown,retail,5,5,289964.03,60433.75,0,3,4237.76
-JHB-15,Sandton Retail Centre,JHB,Sandton,retail,5,4,532227.39,41818.98,0,3,6180.40
-CPT-09,Durbanville Retail B,CPT,Durbanville,retail,5,4,133061.41,35764.75,9751.72,3,10311.86
+JHB-15,Sandton Retail Centre,JHB,Sandton,retail,5,4,532227.39,41818.98,0,3,10398.39
+CPT-09,Durbanville Retail B,CPT,Durbanville,retail,5,4,133061.41,35764.75,9751.72,2,13470.06
 JHB-13,Germiston Road Restaurant C,JHB,Germiston Road,restaurant,5,1,301334.87,34018.31,0,0,34018.31
-CPT-10,Observatory Warehouse C,CPT,Observatory,warehouse,5,5,175937.79,32800.66,0,4,6935.35
+CPT-10,Observatory Warehouse C,CPT,Observatory,warehouse,5,5,175937.79,32800.66,0,4,7559.67
 CPT-05,Epping Retail Centre,CPT,Epping,retail,5,4,139037.82,30682.06,0,2,17300.71
-JHB-02,Germiston Road Restaurant C,JHB,Germiston Road,restaurant,5,5,458733.49,28111.06,0,3,9352.78
+JHB-02,Germiston Road Restaurant C,JHB,Germiston Road,restaurant,5,5,458733.49,28111.06,0,3,10826.97
 CPT-02,Green Point Office House,CPT,Green Point,office,5,5,201712.89,21589.00,0,2,10792.86
-JHB-11,Germiston Road Office A,JHB,Germiston Road,office,5,2,205661.09,19455.88,0,1,850.00
+JHB-11,Germiston Road Office A,JHB,Germiston Road,office,5,2,205661.09,19455.88,0,2,0.00
+CPT-07,Paarden Eiland Retail C,CPT,Paarden Eiland,retail,5,5,157998.27,16767.07,0,3,8195.19
 JHB-18,Randburg Medical Suites B,JHB,Randburg,medical suites,5,1,167909.94,15291.81,0,1,0.00
-CPT-07,Paarden Eiland Retail C,CPT,Paarden Eiland,retail,5,4,157998.27,12934.33,0,2,6738.45
-JHB-17,Randburg Office B,JHB,Randburg,office,5,5,164128.47,7813.13,0,2,3269.71
-CPT-11,Century City Office Centre,CPT,Century City,office,5,1,145917.56,4834.81,0,0,4834.81
+JHB-17,Randburg Office B,JHB,Randburg,office,5,5,164128.47,7813.13,0,2,3693.52
+CPT-11,Century City Office Centre,CPT,Century City,office,5,1,145917.56,4834.81,0,1,0.00
 JHB-12,Melville Office Centre,JHB,Melville,office,5,3,249922.68,3530.36,0,3,0.00
-CPT-14,Claremont Retail Centre,CPT,Claremont,retail,5,5,112877.24,3049.53,0,4,609.91
-JHB-05,Sandton Office Park,JHB,Sandton,office,5,3,435524.69,2767.10,0,2,372.54
-JHB-08,Parktown Retail B,JHB,Parktown,retail,5,2,100238.69,2590.73,9531.96,1,1250.00
+CPT-14,Claremont Retail Centre,CPT,Claremont,retail,5,5,112877.24,3049.53,0,3,1219.80
+JHB-08,Parktown Retail B,JHB,Parktown,retail,5,2,100238.69,2590.73,9531.96,2,0.00
 JHB-01,Booysens Office Court,JHB,Booysens,office,5,1,555232.34,1024.02,0,0,1024.02
+JHB-05,Sandton Office Park,JHB,Sandton,office,5,1,435524.69,914.81,0,0,914.81
 JHB-09,Bryanston Restaurant Park,JHB,Bryanston,restaurant,5,1,301067.93,850.00,0,1,0.00
 CPT-08,Tokai Medical Suites C,CPT,Tokai,medical suites,5,1,191883.27,850.00,16559.21,1,0.00
-CPT-04,Woodstock Retail Centre,CPT,Woodstock,retail,5,0,139870.40,0.00,9237.80,0,0
-CPT-12,Tokai Warehouse C,CPT,Tokai,warehouse,5,0,64342.88,0.00,0,0,0
-JHB-10,Booysens Restaurant House,JHB,Booysens,restaurant,5,0,302073.14,0.00,0,0,0
+JHB-07,Randburg Office A,JHB,Randburg,office,5,0,184650.60,0.00,0,0,0
+JHB-14,Germiston Road Medical Suites House,JHB,Germiston Road,medical suites,5,0,255948.41,0.00,0,0,0
 JHB-19,Sandton Restaurant Court,JHB,Sandton,restaurant,5,0,288554.83,0.00,0,0,0
 CPT-01,Tokai Office B,CPT,Tokai,office,5,0,210857.78,0.00,0,0,0
-JHB-07,Randburg Office A,JHB,Randburg,office,5,0,184650.60,0.00,0,0,0
-CPT-06,Century City Restaurant B,CPT,Century City,restaurant,5,0,211107.12,0.00,0,0,0
+CPT-04,Woodstock Retail Centre,CPT,Woodstock,retail,5,0,139870.40,0.00,9237.80,0,0
+JHB-10,Booysens Restaurant House,JHB,Booysens,restaurant,5,0,302073.14,0.00,0,0,0
 JHB-20,Rosebank Warehouse House,JHB,Rosebank,warehouse,5,0,146095.68,0.00,0,0,0
-JHB-14,Germiston Road Medical Suites House,JHB,Germiston Road,medical suites,5,0,255948.41,0.00,0,0,0
+CPT-06,Century City Restaurant B,CPT,Century City,restaurant,5,0,211107.12,0.00,0,0,0
+CPT-12,Tokai Warehouse C,CPT,Tokai,warehouse,5,0,64342.88,0.00,0,0,0

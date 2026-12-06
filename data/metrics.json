@@ -4,11 +4,11 @@
   "billed": 9100672.02,
   "bills_with_planted_errors": 81,
   "planted_overcharge": 1179096.73,
-  "found_overcharge": 1175263.99,
-  "bills_flagged": 80,
-  "bills_flagged_correctly": 80,
-  "planted_bills_found": 80,
-  "needs_review": 2,
+  "found_overcharge": 1177244.44,
+  "bills_flagged": 79,
+  "bills_flagged_correctly": 79,
+  "planted_bills_found": 79,
+  "needs_review": 4,
   "by_error_type": {
     "arithmetic": {
       "found": 5
@@ -38,11 +38,11 @@
       "found": 5
     },
     "wrong_season": {
-      "found": 9
+      "found": 7,
+      "missed": 2
     },
     "wrong_tariff": {
-      "missed": 1,
-      "found": 14
+      "found": 15
     }
   },
   "reading": {
@@ -54,16 +54,16 @@
     },
     "ocr": {
       "bills": 40,
-      "exact": 39,
-      "needs_review": 2,
+      "exact": 40,
+      "needs_review": 4,
       "wrong_but_trusted": 0
     }
   },
   "scanned_bills": 40,
   "runtime_s": {
-    "render": 15.4,
-    "read": 41.7,
-    "total": 57.5
+    "render": 19.5,
+    "read": 33.1,
+    "total": 52.9
   },
   "run_date": "2026-12-06"
 }
