@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com" data-theme>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-theme>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" data-theme>
 <title>Municipal Bill Auditor | Mokoena Property Group</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script id="chart-theme">if (window.Chart) { Chart.defaults.font.family = "'IBM Plex Sans', system-ui, sans-serif"; Chart.defaults.color = "#4A5560"; Chart.defaults.borderColor = "rgba(20,40,60,.09)"; }</script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <style>
   :root { --ink:#16232E; --muted:#5D6873; --line:#E2E6EA; --bg:#F4F6F5; --card:#fff; --head:#123B35;
@@ -53,6 +57,23 @@
     .big, #pill { flex: none; min-width: auto; }
     .status, #verdict, .verdict { flex-wrap: wrap; }
   }
+</style>
+<style id="theme">
+  :root { --ink:#18242F; --muted:#56616C; --line:#DADFE4; --bg:#E6EAED; --card:#fff; --head:#1F3B5C; --bad:#C62828; --good:#1E7D4F; }
+  body { font-family:'IBM Plex Sans', system-ui, sans-serif; }
+  header { background:#fff; color:var(--ink); max-width:1232px; margin:22px auto 0; padding:34px 38px 28px; border-radius:4px;
+    border-top:8px solid #1F3B5C; box-shadow:0 1px 0 #D0D6DC; position:relative;
+    background-image:repeating-linear-gradient(#fff 0 27px, #EEF2F6 27px 28px); }
+  header h1 { font-family:'IBM Plex Serif', Georgia, serif; font-weight:700; font-size:clamp(28px, 4.4vw, 46px); color:#1F3B5C; letter-spacing:-.01em; }
+  header p { color:#3E4B57; font-size:15px; max-width:70ch; margin-top:10px; }
+  header::after { content:"AUDITED"; position:absolute; right:34px; top:26px; transform:rotate(-8deg);
+    font-family:'IBM Plex Serif', serif; font-weight:700; font-size:22px; letter-spacing:.12em; color:#C62828;
+    border:3px solid #C62828; border-radius:6px; padding:4px 12px; opacity:.85; }
+  .kpi, .card { border-radius:4px; border:1px solid #D3D9DF; }
+  .kpi .v { font-family:'IBM Plex Serif', Georgia, serif; font-weight:600; font-size:28px; color:#1F3B5C; }
+  .card h2 { font-family:'IBM Plex Serif', Georgia, serif; font-weight:600; font-size:20px; color:#1F3B5C; }
+  .finding { border-left-color:#C62828; }
+  @media (max-width:760px) { header { margin:10px 10px 0; padding:24px 18px 20px; } header::after { position:static; display:inline-block; margin-top:14px; font-size:16px; } .kpi .v { font-size:23px; } }
 </style>
 </head>
 <body>
