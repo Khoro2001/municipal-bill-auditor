@@ -1,0 +1,87 @@
+name: Monthly bill audit
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["data/**", "docs/**", "powerbi/**", "README.md"]
+  pull_request:
+  schedule:
+    - cron: "17 6 6 * *"       # the 6th of every month, after the month's bills have arrived
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write          # publishes the month's results
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      BILLS_DSN: "host=localhost user=postgres password=postgres dbname=bills"
+      TEST_PG_ADMIN: "host=localhost user=postgres password=postgres"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: OCR and PDF tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr poppler-utils
+      - run: pip install -r requirements-dev.txt
+      - name: Tests (tariffs, bill reading incl. OCR, audit rules, warehouse, API)
+        run: python -m pytest -q tests
+      - name: Create the warehouse
+        run: |
+          psql "host=localhost user=postgres password=postgres" -c "CREATE DATABASE bills"
+          for f in sql/*.sql; do psql "$BILLS_DSN" -v ON_ERROR_STOP=1 -f "$f"; done
+      - name: Run the monthly audit
+        run: python -m auditor.pipeline | tee run.json
+      - name: Quality gate (no false alarms, nothing misread and trusted)
+        run: |
+          python - <<'PY'
+          import json, sys
+          m = json.load(open("data/metrics.json"))
+          ok = (m["bills_flagged"] == m["bills_flagged_correctly"]
+                and all(c.get("wrong_but_trusted", 0) == 0 for c in m["reading"].values())
+                and m["planted_bills_found"] + m["needs_review"] >= m["bills_with_planted_errors"])
+          print(json.dumps({k: m[k] for k in ("bills", "bills_flagged", "bills_flagged_correctly", "planted_bills_found", "needs_review")}))
+          sys.exit(0 if ok else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bills-and-dispute-letters
+          path: |
+            data/bills/
+            data/letters/
+          retention-days: 30
+      - name: Publish the month's results
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git config user.name "Khoro2001"
+          git config user.email "Khoro2001@users.noreply.github.com"
+          git add data/*.csv data/metrics.json docs/samples
+          git diff --cached --quiet || (git commit -m "Monthly audit results ($(date -u +%Y-%m-%d))" && git pull --rebase && git push)
+
+  container:
+    needs: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t municipal-bill-auditor:${GITHUB_SHA::12} .
+      - name: Scan the image for fixable critical and high vulnerabilities
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.57.1 image \
+            --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 --no-progress municipal-bill-auditor:${GITHUB_SHA::12}
+      - name: Smoke test the API with a real bill
+        run: |
+          docker run -d --name api -p 8000:8000 municipal-bill-auditor:${GITHUB_SHA::12}
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf -F "file=@docs/samples/bill_cape_town_scanned.pdf" localhost:8000/audit | tee audit.json
+          python -c "import json; r = json.load(open('audit.json')); assert r['read']['method'] == 'ocr' and r['audit']['status'] in ('ok', 'overcharged'), r"

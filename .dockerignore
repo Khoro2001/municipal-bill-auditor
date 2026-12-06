@@ -1,0 +1,6 @@
+.git
+data
+docs
+tests
+powerbi
+**/__pycache__
