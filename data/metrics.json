@@ -62,8 +62,8 @@
   "scanned_bills": 40,
   "runtime_s": {
     "render": 16.2,
-    "read": 43.5,
-    "total": 60.0
+    "read": 40.2,
+    "total": 56.9
   },
   "run_date": "2026-12-06"
 }

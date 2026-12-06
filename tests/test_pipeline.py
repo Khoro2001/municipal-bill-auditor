@@ -47,6 +47,7 @@ def test_warehouse_is_consistent(run):
         over = c.execute("SELECT sum(overcharge) FROM core.bill_audit").fetchone()[0]
         assert float(over) == pytest.approx(m["found_overcharge"], abs=0.05)
         assert c.execute("SELECT sum(amount) FROM core.dispute").fetchone()[0] == over
+        assert c.execute("SELECT count(*) FROM core.dispute WHERE resolved_on > date '2026-12-06'").fetchone()[0] == 0
         assert c.execute("SELECT count(*) FROM core.dispute WHERE drafted_on > date '2026-12-06'").fetchone()[0] == 0
         assert c.execute("SELECT count(DISTINCT source) FROM ref.tariff_rate").fetchone()[0] >= 4
 

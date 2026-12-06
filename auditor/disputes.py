@@ -1,7 +1,7 @@
-"""Dispute letters, one per municipal account, and the dispute tracker.
+"""Dispute letters, one per overcharged bill, and the dispute tracker.
 
-Each letter lists every overcharged bill on the account with the reason, the amount billed, what
-a correct bill would have been, and the evidence. It asks for the account to be corrected and the
+Each letter sets out the overcharged bill with the reason, the amount billed, what a correct bill
+would have been, and the evidence. It asks for the account to be corrected and the
 overcharge credited, and notes that the undisputed portion is being paid.
 
 The tracker follows each dispute from drafted to credited. Municipal responses are simulated:
@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import io
 import random
-from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -32,41 +31,37 @@ OWNER = "Mokoena Property Group (Pty) Ltd (fictional)"
 
 def build(props: list[Property], audits: list[BillAudit], bill_dates: dict[str, str], today: date,
           out_dir: Path | None = None, seed: int = 5) -> list[dict]:
+    """One dispute per overcharged bill, lodged two days after the bill is audited."""
     rng = random.Random(seed)
-    by_prop = defaultdict(list)
-    for a in audits:
-        if a.status == "overcharged":
-            by_prop[a.property_id].append(a)
     register = {p.property_id: p for p in props}
     disputes = []
-    for pid in sorted(by_prop):
-        p, items = register[pid], sorted(by_prop[pid], key=lambda a: a.month)
-        amount = round(sum(a.overcharge for a in items), 2)
-        # the dispute opens when the first wrong bill is audited; later wrong bills are added to it
-        drafted = min(date.fromisoformat(min(bill_dates[a.bill_id] for a in items)) + timedelta(days=1), today)
+    for a in sorted((a for a in audits if a.status == "overcharged"), key=lambda a: a.bill_id):
+        p = register[a.property_id]
+        drafted = min(date.fromisoformat(bill_dates[a.bill_id]) + timedelta(days=1), today)
         lodged = drafted + timedelta(days=2) if drafted + timedelta(days=2) <= today else None
-        status, resolved, credited = ("drafted", None, 0.0) if lodged is None else ("lodged", None, 0.0)
+        status, resolved, credited = "drafted", None, 0.0
         if lodged:
+            status = "lodged"
             age = (today - lodged).days
             if age >= 14:
                 status = "acknowledged"
-            if age >= 45:
+            if age >= 45 and rng.random() < 0.8:
+                resolved = lodged + timedelta(days=rng.randint(40, min(age, 90)))
                 r = rng.random()
-                resolved = lodged + timedelta(days=rng.randint(40, min(age, 75)))
-                if r < 0.65:
-                    status, credited = "credited", amount
+                if r < 0.7:
+                    status, credited = "credited", a.overcharge
                 elif r < 0.85:
-                    status, credited = "partly_credited", round(amount * rng.uniform(0.4, 0.8), 2)
+                    status, credited = "partly_credited", round(a.overcharge * rng.uniform(0.4, 0.8), 2)
                 else:
                     status, resolved = "escalated", None
-        did = f"D-{p.municipality}-{p.account_no[-6:]}"
+        did = f"D-{a.bill_id}"
         letter = f"{did}.pdf"
         if out_dir is not None:
             out_dir.mkdir(parents=True, exist_ok=True)
-            (out_dir / letter).write_bytes(letter_pdf(p, items, drafted))
-        disputes.append({"dispute_id": did, "property_id": pid, "municipality": p.municipality, "account_no": p.account_no,
-                         "bills": len(items), "amount": amount, "status": status, "drafted_on": drafted.isoformat(),
-                         "lodged_on": lodged.isoformat() if lodged else None,
+            (out_dir / letter).write_bytes(letter_pdf(p, [a], drafted))
+        disputes.append({"dispute_id": did, "property_id": a.property_id, "municipality": p.municipality,
+                         "account_no": p.account_no, "bills": 1, "amount": a.overcharge, "status": status,
+                         "drafted_on": drafted.isoformat(), "lodged_on": lodged.isoformat() if lodged else None,
                          "resolved_on": resolved.isoformat() if resolved else None, "credited": credited,
                          "letter_file": letter})
     return disputes

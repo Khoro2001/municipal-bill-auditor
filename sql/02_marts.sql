@@ -33,7 +33,9 @@ SELECT p.property_id, p.name, p.municipality, p.suburb, p.use,
        round(coalesce(sum(b.total), 0), 2) AS billed,
        round(coalesce(sum(a.overcharge), 0), 2) AS overcharge,
        coalesce((SELECT round(sum(value), 2) FROM core.advisory v WHERE v.property_id = p.property_id), 0) AS advisory_savings,
-       (SELECT d.status FROM core.dispute d WHERE d.property_id = p.property_id) AS dispute_status
+       (SELECT count(*) FROM core.dispute d WHERE d.property_id = p.property_id
+          AND d.status IN ('drafted', 'lodged', 'acknowledged', 'escalated')) AS disputes_open,
+       coalesce((SELECT round(sum(d.credited), 2) FROM core.dispute d WHERE d.property_id = p.property_id), 0) AS credited
 FROM core.property p
 LEFT JOIN core.bill b USING (property_id)
 LEFT JOIN core.bill_audit a USING (bill_id)

@@ -112,7 +112,7 @@ CREATE TABLE IF NOT EXISTS core.advisory (
     PRIMARY KEY (property_id, kind, month)
 );
 
--- One dispute per account, covering every overcharged bill on it
+-- One dispute per overcharged bill
 CREATE TABLE IF NOT EXISTS core.dispute (
     dispute_id     text PRIMARY KEY,
     property_id    text NOT NULL REFERENCES core.property,
