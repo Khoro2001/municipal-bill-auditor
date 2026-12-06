@@ -1,0 +1,115 @@
+{
+  "financial_year": "2026/27",
+  "effective_from": "2026-07-01",
+  "effective_to": "2027-06-30",
+  "vat_rate": 0.15,
+  "municipalities": {
+    "JHB": {
+      "name": "City of Johannesburg",
+      "electricity_supplier": "City Power Johannesburg",
+      "electricity": {
+        "BUSINESS_LE100KVA": {
+          "description": "Business, conventional, low voltage, up to 100 kVA",
+          "service_charge_r_month": 890.45,
+          "capacity_charge_r_month": 853.72,
+          "network_surcharge_c_kwh": 6.0,
+          "tariff_surcharge_pct": 2.0,
+          "seasons": {"winter_months": [6, 7, 8]},
+          "blocks_kwh": [500, 1000, 2000, 3000, null],
+          "energy_r_kwh": {
+            "summer": [3.8052, 4.1767, 4.3799, 4.5396, 4.6869],
+            "winter": [3.9837, 4.3370, 4.5306, 4.6871, 4.8228]
+          },
+          "vat_on": true,
+          "source": "City Power schedule of approved tariffs FY26/27 (effective 1 July 2026), as tabulated by Focal Energy: https://www.focalenergy.co.za/knowledge/city-power-tariffs-johannesburg"
+        }
+      },
+      "water": {
+        "COMMERCIAL": {
+          "description": "Industrial / commercial water, per kl",
+          "rate_r_kl": 58.66,
+          "demand_management_levy_r_month": 413.84,
+          "vat_on": true,
+          "source": "City of Johannesburg combined tariffs 2026/27: https://joburg.org.za/documents_/Documents/Approved-Tarrifs-for-2026-27/Combined-tariffs-2026-2027-final.pdf"
+        }
+      },
+      "sanitation": {
+        "OTHER_CLASSES": {
+          "description": "Sanitation, other classes of property, monthly charge by erf size",
+          "erf_bands_m2": [300, 1000, 2000, null],
+          "charge_r_month": [397.85, 774.48, 1171.62, 1688.12],
+          "vat_on": true,
+          "source": "City of Johannesburg combined tariffs 2026/27 (sanitation by erf size): https://joburg.org.za/documents_/Documents/Approved-Tarrifs-for-2026-27/Combined-tariffs-2026-2027-final.pdf"
+        }
+      },
+      "property_rates": {
+        "BUSINESS": {
+          "rate_in_rand": 0.024721,
+          "vat_on": false,
+          "source": "City of Johannesburg combined tariffs 2026/27 (business and commercial rate in the rand): https://joburg.org.za/documents_/Documents/Approved-Tarrifs-for-2026-27/Combined-tariffs-2026-2027-final.pdf"
+        }
+      }
+    },
+    "CPT": {
+      "name": "City of Cape Town",
+      "electricity_supplier": "City of Cape Town",
+      "electricity": {
+        "SPU1": {
+          "description": "Small Power User 1 (credit meter), supply up to 500 kVA",
+          "service_charge_r_month": 4204.18,
+          "capacity_charge_r_month": 0.0,
+          "network_surcharge_c_kwh": 0.0,
+          "tariff_surcharge_pct": 0.0,
+          "seasons": {"winter_months": []},
+          "blocks_kwh": [null],
+          "energy_r_kwh": {"summer": [2.9406], "winter": [2.9406]},
+          "vat_on": true,
+          "source": "City of Cape Town 2026/27 Budget, Annexure 6, Electricity consumption tariffs: https://resource.capetown.gov.za/documentcentre/Documents/Financial%20documents/Budget-2026-27_Ann06-25-ElectricityGenerationandDistribution-ConsumptionandGeneration.pdf"
+        },
+        "SPU2": {
+          "description": "Small Power User 2 (credit meter), low consumption",
+          "service_charge_r_month": 306.86,
+          "capacity_charge_r_month": 0.0,
+          "network_surcharge_c_kwh": 0.0,
+          "tariff_surcharge_pct": 0.0,
+          "seasons": {"winter_months": []},
+          "blocks_kwh": [null],
+          "energy_r_kwh": {"summer": [5.6824], "winter": [5.6824]},
+          "vat_on": true,
+          "source": "City of Cape Town 2026/27 Budget, Annexure 6, Electricity consumption tariffs: https://resource.capetown.gov.za/documentcentre/Documents/Financial%20documents/Budget-2026-27_Ann06-25-ElectricityGenerationandDistribution-ConsumptionandGeneration.pdf"
+        }
+      },
+      "water": {
+        "COMMERCIAL": {
+          "description": "Commercial water, Water Wise level (no restriction), per kl, plus basic charge by meter size",
+          "rate_r_kl": 39.56,
+          "basic_charge_by_meter_mm": {"15": 160.93, "20": 286.45, "25": 447.37, "40": 1142.58, "50": 1786.28, "80": 4586.40, "100": 7145.12},
+          "vat_on": true,
+          "source": "City of Cape Town 2026/27 water tariffs: https://www.capetown.gov.za/_documents/resource.capetown.gov.za/documentcentre/Documents/Financial%20documents/Water%20and%20Sanitation-Water%20Tariffs.pdf"
+        }
+      },
+      "sanitation": {
+        "COMMERCIAL": {
+          "description": "Commercial sanitation, Water Wise level, per kl on 95% of water consumption",
+          "rate_r_kl": 29.57,
+          "share_of_water": 0.95,
+          "vat_on": true,
+          "source": "City of Cape Town 2026/27 sanitation tariffs: https://www.capetown.gov.za/_documents/resource.capetown.gov.za/documentcentre/Documents/Financial%20documents/Water%20and%20Sanitation-Sanitation%20Tariffs.pdf"
+        }
+      },
+      "property_rates": {
+        "BUSINESS": {
+          "rate_in_rand": 0.015106,
+          "vat_on": false,
+          "source": "City of Cape Town 2026/27 budget presentation (business and commercial rate in the rand): https://resource.capetown.gov.za/documentcentre/Documents/Graphics%20and%20educational%20material/2026-27%20Tabled-Budget-PPP.pdf"
+        }
+      }
+    }
+  },
+  "notes": [
+    "All rates exclude VAT. VAT at 15% applies to electricity, water and sanitation; municipal property rates carry no VAT.",
+    "Property rates are an annual rate in the rand on the municipal valuation, billed in 12 monthly instalments.",
+    "City of Johannesburg's published water and sanitation figures do not state their VAT basis; they are treated here as excluding VAT, consistent with the City's other tariff schedules.",
+    "Refuse removal is billed by both cities but is not audited here: business refuse charges depend on bin contracts that are not public."
+  ]
+}
