@@ -8,6 +8,7 @@ checks goes to a person to review instead of being audited on bad numbers.
 """
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import tempfile
@@ -96,7 +97,8 @@ def ocr(path: Path) -> str:
             clean = Path(tmp) / f"clean-{png.name}"
             img.save(clean)
             r = subprocess.run(["tesseract", str(clean), "-", "--psm", "6", "-c", "preserve_interword_spaces=1"],
-                               capture_output=True, text=True, check=True)
+                               capture_output=True, text=True, check=True, timeout=120,
+                               env={**os.environ, "OMP_THREAD_LIMIT": "1"})   # one thread per page; we parallelise by bill
             texts.append(r.stdout)
     return "\n".join(texts)
 

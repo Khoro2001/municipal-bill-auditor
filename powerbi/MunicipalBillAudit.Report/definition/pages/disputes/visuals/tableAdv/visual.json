@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tableAdv",
+  "position": {
+    "x": 650,
+    "y": 96,
+    "z": 5000,
+    "width": 610,
+    "height": 300,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "advisories"
+                    }
+                  },
+                  "Property": "property_name"
+                }
+              },
+              "queryRef": "advisories.property_name",
+              "nativeQueryRef": "property_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "advisories"
+                    }
+                  },
+                  "Property": "kind"
+                }
+              },
+              "queryRef": "advisories.kind",
+              "nativeQueryRef": "kind"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "advisories"
+                    }
+                  },
+                  "Property": "detail"
+                }
+              },
+              "queryRef": "advisories.detail",
+              "nativeQueryRef": "detail"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "advisories"
+                    }
+                  },
+                  "Property": "value"
+                }
+              },
+              "queryRef": "advisories.value",
+              "nativeQueryRef": "value"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Savings that are not billing errors'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

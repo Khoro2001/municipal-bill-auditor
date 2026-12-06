@@ -17,6 +17,7 @@ import os
 import shutil
 import time
 from collections import Counter, defaultdict
+import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -53,7 +54,8 @@ def run(today: date | None = None, workers: int = 4) -> dict:
     t_render = time.time()
 
     paths = [str(pdf_dir / f"{b.bill_id}.pdf") for b in bills]
-    with ProcessPoolExecutor(workers) as pool:
+    # spawn, not fork: forking a process that already has threads can deadlock
+    with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn")) as pool:
         extracted = list(pool.map(_extract, paths))
     t_extract = time.time()
 

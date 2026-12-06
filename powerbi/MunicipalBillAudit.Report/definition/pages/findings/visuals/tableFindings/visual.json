@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tableFindings",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 4000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "findings"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "findings.month",
+              "nativeQueryRef": "month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "findings"
+                    }
+                  },
+                  "Property": "property_name"
+                }
+              },
+              "queryRef": "findings.property_name",
+              "nativeQueryRef": "property_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "findings"
+                    }
+                  },
+                  "Property": "municipality"
+                }
+              },
+              "queryRef": "findings.municipality",
+              "nativeQueryRef": "municipality"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "findings"
+                    }
+                  },
+                  "Property": "title"
+                }
+              },
+              "queryRef": "findings.title",
+              "nativeQueryRef": "title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "findings"
+                    }
+                  },
+                  "Property": "impact"
+                }
+              },
+              "queryRef": "findings.impact",
+              "nativeQueryRef": "impact"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "findings"
+                    }
+                  },
+                  "Property": "detail"
+                }
+              },
+              "queryRef": "findings.detail",
+              "nativeQueryRef": "detail"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every finding, with the explanation used in the dispute letter'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

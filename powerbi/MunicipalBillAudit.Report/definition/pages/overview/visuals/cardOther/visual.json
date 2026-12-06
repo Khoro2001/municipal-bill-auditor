@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cardOther",
+  "position": {
+    "x": 1086,
+    "y": 16,
+    "z": 6000,
+    "width": 174,
+    "height": 64,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "advisories"
+                    }
+                  },
+                  "Property": "Other Savings"
+                }
+              },
+              "queryRef": "advisories.Other Savings",
+              "nativeQueryRef": "Other Savings"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Other savings'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

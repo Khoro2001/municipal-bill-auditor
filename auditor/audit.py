@@ -136,17 +136,21 @@ def audit_bill(ex: Extracted, register: dict[str, Property], history: dict[str, 
     season = "winter" if mo in right["seasons"]["winter_months"] else "summer"
     other = "summer" if season == "winter" else "winter"
     expected_rates = right["energy_r_kwh"][season][: len(rates_used)]
+    surcharge = 1 + right["tariff_surcharge_pct"] / 100
+    energy_lines = [ln for ln in lines if ln["code"].startswith("ELEC_ENERGY")]
+    rate_impact = T.r2(sum(ln["amount"] - (ln["quantity"] or 0) * r for ln, r in zip(energy_lines, expected_rates))
+                       * surcharge * (1 + vat_rate))
     if rates_used and any(abs(a - b) > 1e-4 for a, b in zip(rates_used, expected_rates)):
         if rates_used == right["energy_r_kwh"][other][: len(rates_used)]:
             f.append(Finding("wrong_season", f"{other.title()} rates charged in a {season} month",
                              f"Energy was charged at {other} rates ({', '.join(f'R{r}' for r in rates_used)}/kWh) for "
-                             f"{month}; {season} rates apply ({', '.join(f'R{r}' for r in expected_rates)}/kWh).", 0.0))
+                             f"{month}; {season} rates apply ({', '.join(f'R{r}' for r in expected_rates)}/kWh).", rate_impact))
         else:
             match = next((name for name, t in tcat.items() if name != p.elec_tariff and
                           t["energy_r_kwh"]["summer"][: len(rates_used)] == rates_used), None)
             f.append(Finding("wrong_tariff", "Charged on the wrong electricity tariff",
                              f"Energy was charged at R{rates_used[0]}/kWh{f' ({match})' if match else ''}; the account is "
-                             f"registered on {p.elec_tariff} at R{expected_rates[0]}/kWh.", 0.0))
+                             f"registered on {p.elec_tariff} at R{expected_rates[0]}/kWh.", rate_impact))
 
     # 4. sanitation, rates, VAT, duplicates, arithmetic -----------------------------------------
     for ln in lines:
@@ -161,7 +165,7 @@ def audit_bill(ex: Extracted, register: dict[str, Property], history: dict[str, 
             exp = T.property_rates(p.municipality, p.valuation)[0].amount
             if abs(ln["amount"] - exp) > TOL:
                 rir = T.catalogue()["municipalities"][p.municipality]["property_rates"]["BUSINESS"]["rate_in_rand"]
-                implied = ln["amount"] * 12 / rir
+                implied = round(ln["amount"] * 12 / rir, -4)
                 f.append(Finding("valuation_error", "Property rates on the wrong valuation",
                                  f"Rates of R{ln['amount']:,.2f} a month imply a valuation of about R{implied:,.0f}; the "
                                  f"valuation roll value is R{p.valuation:,}.", T.r2(ln["amount"] - exp)))
@@ -176,8 +180,11 @@ def audit_bill(ex: Extracted, register: dict[str, Property], history: dict[str, 
         seen[(ln["code"], ln["amount"])] += 1
     for (code, amt), n in seen.items():
         if n > 1 and code in ("ELEC_SERVICE", "ELEC_CAPACITY", "WATER_DEMAND_LEVY", "WATER_BASIC", "SAN_ERF", "RATES"):
+            name = {"ELEC_SERVICE": "Electricity service charge", "ELEC_CAPACITY": "Electricity capacity charge",
+                    "WATER_DEMAND_LEVY": "Water demand management levy", "WATER_BASIC": "Water basic charge",
+                    "SAN_ERF": "Sanitation charge", "RATES": "Property rates"}[code]
             f.append(Finding("duplicate_charge", "The same charge billed twice",
-                             f"{code.replace('_', ' ').title()} of R{amt:,.2f} appears {n} times.",
+                             f"{name} of R{amt:,.2f} appears {n} times on one bill.",
                              T.r2(amt * (n - 1) * (1 + vat_rate))))
     if ex.subtotal is not None and ex.vat is not None and ex.total is not None:
         gap = T.r2(ex.total - ex.subtotal - ex.vat)

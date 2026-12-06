@@ -1,0 +1,172 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tableProps",
+  "position": {
+    "x": 20,
+    "y": 412,
+    "z": 9000,
+    "width": 1240,
+    "height": 288,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "property_scorecard"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "property_scorecard.name",
+              "nativeQueryRef": "name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "property_scorecard"
+                    }
+                  },
+                  "Property": "municipality"
+                }
+              },
+              "queryRef": "property_scorecard.municipality",
+              "nativeQueryRef": "municipality"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "property_scorecard"
+                    }
+                  },
+                  "Property": "use"
+                }
+              },
+              "queryRef": "property_scorecard.use",
+              "nativeQueryRef": "use"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "property_scorecard"
+                    }
+                  },
+                  "Property": "bills_wrong"
+                }
+              },
+              "queryRef": "property_scorecard.bills_wrong",
+              "nativeQueryRef": "bills_wrong"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "property_scorecard"
+                    }
+                  },
+                  "Property": "billed"
+                }
+              },
+              "queryRef": "property_scorecard.billed",
+              "nativeQueryRef": "billed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "property_scorecard"
+                    }
+                  },
+                  "Property": "overcharge"
+                }
+              },
+              "queryRef": "property_scorecard.overcharge",
+              "nativeQueryRef": "overcharge"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "property_scorecard"
+                    }
+                  },
+                  "Property": "advisory_savings"
+                }
+              },
+              "queryRef": "property_scorecard.advisory_savings",
+              "nativeQueryRef": "advisory_savings"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "property_scorecard"
+                    }
+                  },
+                  "Property": "disputes_open"
+                }
+              },
+              "queryRef": "property_scorecard.disputes_open",
+              "nativeQueryRef": "disputes_open"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "property_scorecard"
+                    }
+                  },
+                  "Property": "credited"
+                }
+              },
+              "queryRef": "property_scorecard.credited",
+              "nativeQueryRef": "credited"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Property scorecard'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

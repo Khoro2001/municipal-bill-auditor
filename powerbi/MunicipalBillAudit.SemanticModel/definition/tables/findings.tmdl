@@ -1,0 +1,97 @@
+table findings
+	lineageTag: f4228081-eb60-577a-a203-2a77228acec2
+
+	measure 'Finding Impact' = SUM ( findings[impact] )
+		formatString: R #,0
+		lineageTag: b3af1b72-70ee-5169-807c-1a62f46313fb
+
+	measure Findings = COUNTROWS ( findings )
+		formatString: #,0
+		lineageTag: bd2dce5f-3749-5a95-88ed-b096686deb52
+
+	column bill_id
+		dataType: string
+		lineageTag: af0976e1-ebf7-5684-90c3-99ef47b90048
+		summarizeBy: none
+		sourceColumn: bill_id
+
+		annotation SummarizationSetBy = User
+
+	column property_id
+		dataType: string
+		lineageTag: 2e4dd2d2-a5a1-5815-9a59-6df2b83f7b15
+		summarizeBy: none
+		sourceColumn: property_id
+
+		annotation SummarizationSetBy = User
+
+	column property_name
+		dataType: string
+		lineageTag: 50982479-948b-57cc-8d3d-ce8ef58f6447
+		summarizeBy: none
+		sourceColumn: property_name
+
+		annotation SummarizationSetBy = User
+
+	column municipality
+		dataType: string
+		lineageTag: ed769a31-145c-5106-8d30-438bcde1aab6
+		summarizeBy: none
+		sourceColumn: municipality
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 9ee3c88b-f718-5ce3-b24b-2ce60c39fe29
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column error_type
+		dataType: string
+		lineageTag: a9231ab9-fdd4-5bb4-bbe1-4ae346c95510
+		summarizeBy: none
+		sourceColumn: error_type
+
+		annotation SummarizationSetBy = User
+
+	column title
+		dataType: string
+		lineageTag: eb6ef635-4b58-5b54-b5d4-c167733de8e6
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = User
+
+	column detail
+		dataType: string
+		lineageTag: 950e7c27-8396-56d6-adab-721be1b78216
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = User
+
+	column impact
+		dataType: double
+		formatString: R #,0
+		lineageTag: ca0b4017-ac5d-5603-b29a-3dca1f56bdf0
+		summarizeBy: none
+		sourceColumn: impact
+
+		annotation SummarizationSetBy = User
+
+	partition findings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/municipal-bill-auditor/main/data/findings.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"bill_id", "property_id", "property_name", "municipality", "month", "error_type", "title", "detail", "impact"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"bill_id", type text}, {"property_id", type text}, {"property_name", type text}, {"municipality", type text}, {"month", type date}, {"error_type", type text}, {"title", type text}, {"detail", type text}, {"impact", type number}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,145 @@
+table dispute_pipeline
+	lineageTag: 2e165f6c-553c-5527-83ae-a178e2137b77
+
+	measure Disputed = SUM ( dispute_pipeline[amount] )
+		formatString: R #,0
+		lineageTag: bc5745f0-7155-57b9-85cd-822d162b24d6
+
+	measure Credited = SUM ( dispute_pipeline[credited] )
+		formatString: R #,0
+		lineageTag: 0f21d58d-5dfe-5069-ba7d-b70a3cd2f023
+
+	measure 'Recovery %' = DIVIDE ( [Credited], [Disputed] )
+		formatString: 0%
+		lineageTag: df9563eb-22fc-5bff-b2c2-f65d9ad78f2f
+
+	measure 'Open Disputes' = CALCULATE ( COUNTROWS ( dispute_pipeline ), dispute_pipeline[status] IN { "drafted", "lodged", "acknowledged", "escalated" } )
+		formatString: #,0
+		lineageTag: 29ed10b1-2d50-50b2-8066-abfdf744e959
+
+	column dispute_id
+		dataType: string
+		lineageTag: 61ec87af-e8f7-5ca0-954d-2cf56bd0d77f
+		summarizeBy: none
+		sourceColumn: dispute_id
+
+		annotation SummarizationSetBy = User
+
+	column property_id
+		dataType: string
+		lineageTag: 9694143e-8644-5031-9257-40c461f17727
+		summarizeBy: none
+		sourceColumn: property_id
+
+		annotation SummarizationSetBy = User
+
+	column municipality
+		dataType: string
+		lineageTag: 96963813-bb82-5edc-a347-842fd835b91d
+		summarizeBy: none
+		sourceColumn: municipality
+
+		annotation SummarizationSetBy = User
+
+	column account_no
+		dataType: string
+		lineageTag: 01fdb5ff-d5b9-5633-81ff-ef6ee9860111
+		summarizeBy: none
+		sourceColumn: account_no
+
+		annotation SummarizationSetBy = User
+
+	column bills
+		dataType: int64
+		lineageTag: 5db3fc7a-3138-5ce9-926e-715fabc0545b
+		summarizeBy: none
+		sourceColumn: bills
+
+		annotation SummarizationSetBy = User
+
+	column amount
+		dataType: double
+		formatString: R #,0
+		lineageTag: bd4dc2e0-9be8-502c-9eae-f3cee9304be5
+		summarizeBy: none
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: string
+		lineageTag: 7b85627e-07be-5d49-ae49-5da3c55bbf04
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column drafted_on
+		dataType: dateTime
+		lineageTag: 8aae43ac-5f0b-52d5-adbc-15dd8a226451
+		summarizeBy: none
+		sourceColumn: drafted_on
+
+		annotation SummarizationSetBy = User
+
+	column lodged_on
+		dataType: dateTime
+		lineageTag: aaf2eebb-6f91-5c5f-bc85-eb26fd4a8ddd
+		summarizeBy: none
+		sourceColumn: lodged_on
+
+		annotation SummarizationSetBy = User
+
+	column resolved_on
+		dataType: dateTime
+		lineageTag: 009d65aa-c8ec-59f7-93fe-7f123c81649e
+		summarizeBy: none
+		sourceColumn: resolved_on
+
+		annotation SummarizationSetBy = User
+
+	column credited
+		dataType: double
+		formatString: R #,0
+		lineageTag: cc6d0888-faa2-51ce-9e50-04560b310b63
+		summarizeBy: none
+		sourceColumn: credited
+
+		annotation SummarizationSetBy = User
+
+	column letter_file
+		dataType: string
+		lineageTag: 24c78c82-dfe8-57b4-a94a-083a9afcb7c7
+		summarizeBy: none
+		sourceColumn: letter_file
+
+		annotation SummarizationSetBy = User
+
+	column property_name
+		dataType: string
+		lineageTag: b19f732e-dd64-5b29-b804-c1c5009e7483
+		summarizeBy: none
+		sourceColumn: property_name
+
+		annotation SummarizationSetBy = User
+
+	column days_open
+		dataType: int64
+		lineageTag: c44d91a4-a241-501b-bfdd-37fbab07d929
+		summarizeBy: none
+		sourceColumn: days_open
+
+		annotation SummarizationSetBy = User
+
+	partition dispute_pipeline = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/municipal-bill-auditor/main/data/dispute_pipeline.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"dispute_id", "property_id", "municipality", "account_no", "bills", "amount", "status", "drafted_on", "lodged_on", "resolved_on", "credited", "letter_file", "property_name", "days_open"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"dispute_id", type text}, {"property_id", type text}, {"municipality", type text}, {"account_no", type text}, {"bills", Int64.Type}, {"amount", type number}, {"status", type text}, {"drafted_on", type date}, {"lodged_on", type date}, {"resolved_on", type date}, {"credited", type number}, {"letter_file", type text}, {"property_name", type text}, {"days_open", Int64.Type}}, "en-US")
+				in
+				    Typed
+

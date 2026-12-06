@@ -1,0 +1,175 @@
+table bill_overview
+	lineageTag: 66bbef0f-7509-534b-a450-f036e99b9927
+
+	measure Bills = COUNTROWS ( bill_overview )
+		formatString: #,0
+		lineageTag: f138f471-3f1b-5245-a1c5-15965d30518a
+
+	measure Billed = SUM ( bill_overview[total] )
+		formatString: R #,0
+		lineageTag: 73045337-5015-5ce0-b894-590ae77d4196
+
+	measure Overcharge = SUM ( bill_overview[overcharge] )
+		formatString: R #,0
+		lineageTag: aae0e432-a699-5b09-afa7-8d1537bcc2ae
+
+	measure Owed = [Billed] - [Overcharge]
+		formatString: R #,0
+		lineageTag: 9bcaf60d-460a-54d1-8816-af4bdcabac7b
+
+	measure 'Overcharge %' = DIVIDE ( [Overcharge], [Billed] )
+		formatString: 0.0%
+		lineageTag: 3661dd1b-0163-5de4-bed4-e10abd6c130f
+
+	measure 'Wrong Bills' = CALCULATE ( COUNTROWS ( bill_overview ), bill_overview[status] = "overcharged" )
+		formatString: #,0
+		lineageTag: ac6ba2ff-3f38-5e1e-9b69-9f9a4f82873d
+
+	measure 'Wrong Bill %' = DIVIDE ( [Wrong Bills], [Bills] )
+		formatString: 0%
+		lineageTag: d088cf04-b058-5ee5-9562-f64037cfdc11
+
+	measure 'Bills To Review' = CALCULATE ( COUNTROWS ( bill_overview ), bill_overview[needs_review] = TRUE () )
+		formatString: #,0
+		lineageTag: cceccbe4-34f0-5100-b5a2-7fc02181b6fe
+
+	measure 'Estimated Readings' = CALCULATE ( COUNTROWS ( bill_overview ), bill_overview[elec_reading] = "E" )
+		formatString: #,0
+		lineageTag: 83bee1e4-813b-502c-b2a6-b038a6a35aa0
+
+	column bill_id
+		dataType: string
+		lineageTag: 6d1aee5d-2eed-5efa-85ca-978ea3c4bceb
+		summarizeBy: none
+		sourceColumn: bill_id
+
+		annotation SummarizationSetBy = User
+
+	column property_id
+		dataType: string
+		lineageTag: 14704f66-4dc1-57bc-b4ea-80cf5948acf5
+		summarizeBy: none
+		sourceColumn: property_id
+
+		annotation SummarizationSetBy = User
+
+	column property_name
+		dataType: string
+		lineageTag: 625597a8-9f6a-55c4-9f1a-e7c6acc02b7d
+		summarizeBy: none
+		sourceColumn: property_name
+
+		annotation SummarizationSetBy = User
+
+	column suburb
+		dataType: string
+		lineageTag: cff4acc5-483a-5f9e-b8a2-77332c4dc6ac
+		summarizeBy: none
+		sourceColumn: suburb
+
+		annotation SummarizationSetBy = User
+
+	column use
+		dataType: string
+		lineageTag: 726201e1-2b43-5cf2-b830-b373675f980e
+		summarizeBy: none
+		sourceColumn: use
+
+		annotation SummarizationSetBy = User
+
+	column municipality
+		dataType: string
+		lineageTag: 43d42fe1-3b0d-5fea-a83d-f50458147fb4
+		summarizeBy: none
+		sourceColumn: municipality
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 8816132b-5574-5761-83c3-ea98680fe5b4
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column total
+		dataType: double
+		formatString: R #,0
+		lineageTag: 0cb80ce0-0da3-5bf8-a0fa-b8f96efcaeff
+		summarizeBy: none
+		sourceColumn: total
+
+		annotation SummarizationSetBy = User
+
+	column expected_total
+		dataType: double
+		formatString: R #,0
+		lineageTag: cfead0b6-4207-5e16-8589-1e7d0c3f6cb9
+		summarizeBy: none
+		sourceColumn: expected_total
+
+		annotation SummarizationSetBy = User
+
+	column overcharge
+		dataType: double
+		formatString: R #,0
+		lineageTag: 6faced63-8811-5a62-8a67-95729834a5c4
+		summarizeBy: none
+		sourceColumn: overcharge
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: string
+		lineageTag: 80135592-bc8a-5b63-a8cf-eab6393199a7
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column elec_reading
+		dataType: string
+		lineageTag: 06172065-49ba-5423-a531-c3589fa69027
+		summarizeBy: none
+		sourceColumn: elec_reading
+
+		annotation SummarizationSetBy = User
+
+	column read_method
+		dataType: string
+		lineageTag: 03de71d2-2180-56d9-90e6-a27378a44a0f
+		summarizeBy: none
+		sourceColumn: read_method
+
+		annotation SummarizationSetBy = User
+
+	column needs_review
+		dataType: boolean
+		lineageTag: 46f5a648-78a9-553f-8e01-994464bc1c1b
+		summarizeBy: none
+		sourceColumn: needs_review
+
+		annotation SummarizationSetBy = User
+
+	column error_types
+		dataType: string
+		lineageTag: a6c465b2-d74d-596b-a8d9-03d517392a89
+		summarizeBy: none
+		sourceColumn: error_types
+
+		annotation SummarizationSetBy = User
+
+	partition bill_overview = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/municipal-bill-auditor/main/data/bill_overview.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"bill_id", "property_id", "property_name", "suburb", "use", "municipality", "month", "total", "expected_total", "overcharge", "status", "elec_reading", "read_method", "needs_review", "error_types"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"bill_id", type text}, {"property_id", type text}, {"property_name", type text}, {"suburb", type text}, {"use", type text}, {"municipality", type text}, {"month", type date}, {"total", type number}, {"expected_total", type number}, {"overcharge", type number}, {"status", type text}, {"elec_reading", type text}, {"read_method", type text}, {"needs_review", type logical}, {"error_types", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,77 @@
+table advisories
+	lineageTag: 91ba2126-229f-51ad-a3b5-5618c3de7738
+
+	measure 'Other Savings' = SUM ( advisories[value] )
+		formatString: R #,0
+		lineageTag: 235dfc7b-069c-5057-a803-b83c24ef6e74
+
+	column property_id
+		dataType: string
+		lineageTag: af4a2594-fdeb-59f1-bdd0-75620ba1e529
+		summarizeBy: none
+		sourceColumn: property_id
+
+		annotation SummarizationSetBy = User
+
+	column kind
+		dataType: string
+		lineageTag: 019b9883-0844-5c1d-87fb-23860c3dbf3f
+		summarizeBy: none
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 1575de52-6b3e-5057-8926-91a66be1c209
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column detail
+		dataType: string
+		lineageTag: 73b70e28-6bb1-51b0-a964-20413a513833
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = User
+
+	column value
+		dataType: double
+		formatString: R #,0
+		lineageTag: 09a75abf-d28a-525e-9c03-c7045a448ecc
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = User
+
+	column property_name
+		dataType: string
+		lineageTag: e6b563fd-c596-53a4-8132-2d1f459abf5b
+		summarizeBy: none
+		sourceColumn: property_name
+
+		annotation SummarizationSetBy = User
+
+	column municipality
+		dataType: string
+		lineageTag: 3109eb2b-7e78-5ff1-b7fd-05508326cf07
+		summarizeBy: none
+		sourceColumn: municipality
+
+		annotation SummarizationSetBy = User
+
+	partition advisories = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/municipal-bill-auditor/main/data/advisories.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"property_id", "kind", "month", "detail", "value", "property_name", "municipality"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"property_id", type text}, {"kind", type text}, {"month", type date}, {"detail", type text}, {"value", type number}, {"property_name", type text}, {"municipality", type text}}, "en-US")
+				in
+				    Typed
+

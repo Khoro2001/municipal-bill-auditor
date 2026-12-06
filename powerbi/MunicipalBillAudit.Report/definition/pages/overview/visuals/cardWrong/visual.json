@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cardWrong",
+  "position": {
+    "x": 744,
+    "y": 16,
+    "z": 4000,
+    "width": 140,
+    "height": 64,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bill_overview"
+                    }
+                  },
+                  "Property": "Wrong Bills"
+                }
+              },
+              "queryRef": "bill_overview.Wrong Bills",
+              "nativeQueryRef": "Wrong Bills"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Wrong bills'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

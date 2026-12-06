@@ -1,0 +1,16 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["bill_overview", "findings", "dispute_pipeline", "property_scorecard", "advisories"]
+
+ref table bill_overview
+ref table findings
+ref table dispute_pipeline
+ref table property_scorecard
+ref table advisories
+

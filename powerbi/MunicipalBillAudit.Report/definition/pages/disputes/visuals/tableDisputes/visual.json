@@ -1,0 +1,158 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tableDisputes",
+  "position": {
+    "x": 20,
+    "y": 412,
+    "z": 6000,
+    "width": 1240,
+    "height": 288,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dispute_pipeline"
+                    }
+                  },
+                  "Property": "dispute_id"
+                }
+              },
+              "queryRef": "dispute_pipeline.dispute_id",
+              "nativeQueryRef": "dispute_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dispute_pipeline"
+                    }
+                  },
+                  "Property": "property_name"
+                }
+              },
+              "queryRef": "dispute_pipeline.property_name",
+              "nativeQueryRef": "property_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dispute_pipeline"
+                    }
+                  },
+                  "Property": "amount"
+                }
+              },
+              "queryRef": "dispute_pipeline.amount",
+              "nativeQueryRef": "amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dispute_pipeline"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "dispute_pipeline.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dispute_pipeline"
+                    }
+                  },
+                  "Property": "lodged_on"
+                }
+              },
+              "queryRef": "dispute_pipeline.lodged_on",
+              "nativeQueryRef": "lodged_on"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dispute_pipeline"
+                    }
+                  },
+                  "Property": "resolved_on"
+                }
+              },
+              "queryRef": "dispute_pipeline.resolved_on",
+              "nativeQueryRef": "resolved_on"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dispute_pipeline"
+                    }
+                  },
+                  "Property": "credited"
+                }
+              },
+              "queryRef": "dispute_pipeline.credited",
+              "nativeQueryRef": "credited"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dispute_pipeline"
+                    }
+                  },
+                  "Property": "days_open"
+                }
+              },
+              "queryRef": "dispute_pipeline.days_open",
+              "nativeQueryRef": "days_open"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dispute tracker'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

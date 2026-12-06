@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "colMonth",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 7000,
+    "width": 610,
+    "height": 300,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bill_overview"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "bill_overview.month",
+              "nativeQueryRef": "month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bill_overview"
+                    }
+                  },
+                  "Property": "Owed"
+                }
+              },
+              "queryRef": "bill_overview.Owed",
+              "nativeQueryRef": "Owed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bill_overview"
+                    }
+                  },
+                  "Property": "Overcharge"
+                }
+              },
+              "queryRef": "bill_overview.Overcharge",
+              "nativeQueryRef": "Overcharge"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Owed and overcharged, by month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

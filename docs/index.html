@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Municipal Bill Auditor | Mokoena Property Group</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<style>
+  :root { --ink:#16232E; --muted:#5D6873; --line:#E2E6EA; --bg:#F4F6F5; --card:#fff; --head:#123B35;
+          --jhb:#C9772B; --cpt:#2D6E8E; --bad:#C0453A; --good:#1F8A5B; --amber:#D9A21B; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--head); color:#fff; padding:26px 32px 22px; }
+  header h1 { margin:0 0 6px; font-size:26px; }
+  header p { margin:0; color:#CFE1DC; font-size:15px; max-width:1000px; line-height:1.45; }
+  main { max-width:1280px; margin:0 auto; padding:22px 24px 40px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .card h2 { margin:0 0 4px; font-size:17px; }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 14px; line-height:1.45; }
+  .grid { display:grid; gap:16px; } .g2 { grid-template-columns:1fr 1fr; } .g3 { grid-template-columns:3fr 2fr; }
+  .kpis { display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; margin-bottom:16px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 14px 12px; }
+  .kpi .l { font-size:12px; color:var(--muted); } .kpi .v { font-size:24px; font-weight:700; margin:4px 0 2px; } .kpi .n { font-size:12px; color:var(--muted); }
+  .chart { position:relative; height:290px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; color:var(--muted); font-weight:600; border-bottom:1px solid var(--line); padding:7px 6px; }
+  td { border-bottom:1px solid #EEF1F3; padding:7px 6px; vertical-align:top; }
+  td.r, th.r { text-align:right; font-variant-numeric:tabular-nums; }
+  .tag { display:inline-block; font-size:11px; padding:2px 7px; border-radius:20px; background:#EEF2F4; color:var(--muted); white-space:nowrap; }
+  .tag.JHB { background:#F8EBDD; color:#8A4E17; } .tag.CPT { background:#E1EEF4; color:#1E5470; }
+  .tag.credited { background:#DFF2E8; color:#17663F; } .tag.escalated { background:#F8E1DE; color:#93302A; }
+  .finding { border-left:3px solid var(--bad); padding:6px 10px; margin-bottom:8px; background:#FCF7F6; border-radius:0 8px 8px 0; font-size:13px; }
+  .finding b { display:block; margin-bottom:2px; }
+  .links a { margin-right:14px; }
+  footer { color:var(--muted); font-size:13px; max-width:1280px; margin:0 auto; padding:0 24px 30px; }
+  a { color:#1F6B8A; }
+  @media (max-width:1000px) { .kpis { grid-template-columns:repeat(2,1fr); } .g2, .g3 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Municipal Bill Auditor</h1>
+  <p>Every municipal bill a property company receives in Johannesburg and Cape Town is read (PDF or scan), rebuilt from the cities' published 2026/27 tariffs and the company's own meter readings, and checked before it is paid. Wrong bills are valued in rand and disputed. Shown for a fictional portfolio, Mokoena Property Group, with billing errors of the kinds reported in the courts and the press.</p>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid g3">
+    <div class="card">
+      <h2>Where the money goes wrong</h2>
+      <p class="sub">Overcharge by type of billing error, Johannesburg and Cape Town, July to November 2026 (rand including VAT).</p>
+      <div class="chart" style="height:330px"><canvas id="typeChart"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Billed versus what was owed</h2>
+      <p class="sub">Each month's municipal bills, split into the correct amount and the overcharge.</p>
+      <div class="chart" style="height:330px"><canvas id="monthChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Properties with the biggest overcharges</h2>
+      <p class="sub">Top 10 by overcharge found, with savings available that are not billing errors (leaks, cheaper tariffs).</p>
+      <table id="props"></table>
+    </div>
+    <div class="card">
+      <h2>Disputes</h2>
+      <p class="sub">One dispute per wrong bill, lodged with a letter that sets out the evidence. Municipal responses are simulated.</p>
+      <div class="chart" style="height:200px"><canvas id="disputeChart"></canvas></div>
+      <table id="disputes" style="margin-top:10px"></table>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>What the auditor writes, in its own words</h2>
+      <p class="sub">The largest findings, as they appear in the dispute letters.</p>
+      <div id="findings"></div>
+    </div>
+    <div class="card">
+      <h2>Savings that are not billing errors</h2>
+      <p class="sub">Found from the company's own readings and the tariff rules.</p>
+      <table id="adv"></table>
+      <h2 style="margin-top:18px">How well it reads and audits</h2>
+      <p class="sub">The planted errors are known, so every run measures the auditor itself.</p>
+      <table id="quality"></table>
+    </div>
+  </div>
+
+  <div class="card links">
+    <h2>See the real outputs</h2>
+    <p class="sub">Generated by the latest run.</p>
+    <a href="samples/bill_johannesburg_digital.pdf">A Johannesburg bill (digital PDF)</a>
+    <a href="samples/bill_cape_town_scanned.pdf">A Cape Town bill (scan, read with OCR)</a>
+    <a href="samples/dispute_letter.pdf">A dispute letter</a>
+  </div>
+</main>
+<footer>Code, tariff sources and tests: <a href="https://github.com/Khoro2001/municipal-bill-auditor">github.com/Khoro2001/municipal-bill-auditor</a>. The audit runs monthly in GitHub Actions. Tariffs are the cities' published 2026/27 rates; the portfolio, bills and errors are generated.</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const BASE = params.get("data") || "https://raw.githubusercontent.com/Khoro2001/municipal-bill-auditor/main/data/";
+const C = { jhb:"#C9772B", cpt:"#2D6E8E", bad:"#C0453A", good:"#1F8A5B", grey:"#B8C2C9", amber:"#D9A21B" };
+const R = (v, d=0) => "R" + Number(v || 0).toLocaleString("en-ZA", { minimumFractionDigits:d, maximumFractionDigits:d });
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const csv = n => new Promise((res, rej) => Papa.parse(BASE + n + ".csv", { download:true, header:true, dynamicTyping:true, skipEmptyLines:true, complete:r => res(r.data), error:rej }));
+const MONTH = m => new Date(m + "T00:00:00").toLocaleString("en-ZA", { month:"short", year:"numeric" });
+Chart.defaults.font.family = 'Inter, "Segoe UI", system-ui, sans-serif';
+Chart.defaults.color = "#5D6873";
+
+(async () => {
+  const [byType, byMonth, props, disputes, findings, adv] = await Promise.all(
+    ["overcharge_by_type", "overcharge_by_month", "property_scorecard", "dispute_pipeline", "findings", "advisories"].map(csv));
+  const m = await fetch(BASE + "metrics.json", { cache:"no-store" }).then(r => r.json());
+
+  const billed = byMonth.reduce((s, r) => s + r.billed, 0), over = byMonth.reduce((s, r) => s + r.overcharge, 0);
+  const wrong = byMonth.reduce((s, r) => s + r.bills_wrong, 0), bills = byMonth.reduce((s, r) => s + r.bills, 0);
+  const credited = disputes.reduce((s, d) => s + d.credited, 0);
+  const advTotal = adv.reduce((s, a) => s + a.value, 0);
+  const kp = [
+    ["Bills audited", bills.toLocaleString("en-ZA"), `${m.properties} properties, ${m.scanned_bills} of them scans`],
+    ["Billed", R(billed / 1e6, 2) + "m", "July to November 2026"],
+    ["Overcharged", R(over), `${(100 * over / billed).toFixed(1)}% of everything billed`],
+    ["Wrong bills", `${wrong} of ${bills}`, "each with a dispute letter"],
+    ["Credited so far", R(credited), "simulated municipal responses"],
+    ["Other savings", R(advTotal), "leaks and cheaper tariffs"],
+  ];
+  document.getElementById("kpis").innerHTML = kp.map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join("");
+
+  // by type
+  const types = [...new Set(byType.map(r => r.title))];
+  const sum = (t, mu) => byType.filter(r => r.title === t && r.municipality === mu).reduce((s, r) => s + r.impact, 0);
+  types.sort((a, b) => (sum(b, "JHB") + sum(b, "CPT")) - (sum(a, "JHB") + sum(a, "CPT")));
+  new Chart(document.getElementById("typeChart"), { type:"bar",
+    data:{ labels:types, datasets:[{ label:"Johannesburg", data:types.map(t => sum(t, "JHB")), backgroundColor:C.jhb, borderRadius:3 },
+                                   { label:"Cape Town", data:types.map(t => sum(t, "CPT")), backgroundColor:C.cpt, borderRadius:3 }] },
+    options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ position:"bottom" },
+      tooltip:{ callbacks:{ label:i => `${i.dataset.label}: ${R(i.parsed.x)}` } } },
+      scales:{ x:{ stacked:true, ticks:{ callback:v => R(v / 1000) + "k" }, grid:{ color:"#EEF1F3" } }, y:{ stacked:true, grid:{ display:false } } } } });
+
+  // by month
+  const months = [...new Set(byMonth.map(r => r.month))].sort();
+  const agg = k => months.map(mo => byMonth.filter(r => r.month === mo).reduce((s, r) => s + r[k], 0));
+  const b = agg("billed"), o = agg("overcharge");
+  new Chart(document.getElementById("monthChart"), { type:"bar",
+    data:{ labels:months.map(MONTH), datasets:[{ label:"Owed", data:b.map((x, i) => x - o[i]), backgroundColor:C.grey, stack:"s" },
+                                              { label:"Overcharged", data:o, backgroundColor:C.bad, stack:"s" }] },
+    options:{ responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ position:"bottom" },
+      tooltip:{ callbacks:{ label:i => `${i.dataset.label}: ${R(i.parsed.y)}` } } },
+      scales:{ x:{ stacked:true, grid:{ display:false } }, y:{ stacked:true, ticks:{ callback:v => R(v / 1e6, 1) + "m" }, grid:{ color:"#EEF1F3" } } } } });
+
+  // properties
+  document.getElementById("props").innerHTML = `<tr><th>Property</th><th></th><th class="r">Wrong bills</th><th class="r">Overcharged</th><th class="r">Other savings</th></tr>` +
+    props.filter(p => p.overcharge > 0).slice(0, 10).map(p => `<tr><td>${esc(p.name)}</td><td><span class="tag ${p.municipality}">${p.municipality}</span></td>
+      <td class="r">${p.bills_wrong} of ${p.bills}</td><td class="r">${R(p.overcharge)}</td><td class="r">${p.advisory_savings ? R(p.advisory_savings) : ""}</td></tr>`).join("");
+
+  // disputes
+  const order = ["drafted", "lodged", "acknowledged", "escalated", "partly_credited", "credited"];
+  const label = { drafted:"Drafted", lodged:"Lodged", acknowledged:"Acknowledged", escalated:"Escalated", partly_credited:"Partly credited", credited:"Credited" };
+  const colors = { drafted:"#C5CDD3", lodged:"#9FB3C1", acknowledged:C.cpt, escalated:C.bad, partly_credited:C.amber, credited:C.good };
+  const amt = s => disputes.filter(d => d.status === s).reduce((t, d) => t + d.amount, 0);
+  new Chart(document.getElementById("disputeChart"), { type:"bar",
+    data:{ labels:order.map(s => label[s]), datasets:[{ data:order.map(amt), backgroundColor:order.map(s => colors[s]), borderRadius:3 }] },
+    options:{ responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ display:false },
+      tooltip:{ callbacks:{ label:i => `${R(i.parsed.y)} in ${disputes.filter(d => d.status === order[i.dataIndex]).length} disputes` } } },
+      scales:{ x:{ grid:{ display:false } }, y:{ ticks:{ callback:v => R(v / 1000) + "k" }, grid:{ color:"#EEF1F3" } } } } });
+  document.getElementById("disputes").innerHTML = `<tr><th>Dispute</th><th>Status</th><th class="r">Disputed</th><th class="r">Credited</th></tr>` +
+    disputes.slice(0, 6).map(d => `<tr><td>${esc(d.property_name)}<br><span class="sub">${esc(d.dispute_id)}</span></td>
+      <td><span class="tag ${d.status}">${label[d.status]}</span></td><td class="r">${R(d.amount)}</td><td class="r">${d.credited ? R(d.credited) : ""}</td></tr>`).join("");
+
+  // findings
+  const seen = new Set();
+  document.getElementById("findings").innerHTML = findings.slice().sort((a, b) => b.impact - a.impact)
+    .filter(f => !seen.has(f.error_type) && seen.add(f.error_type)).slice(0, 7)
+    .map(f => `<div class="finding"><b>${esc(f.title)}: ${R(f.impact, 2)}</b>${esc(f.property_name)}, ${MONTH(f.month)}. ${esc(f.detail)}</div>`).join("");
+
+  // advisories
+  document.getElementById("adv").innerHTML = `<tr><th>Property</th><th>Saving</th><th class="r">Value</th></tr>` +
+    adv.map(a => `<tr><td>${esc(a.property_name)}</td><td>${esc(a.detail)}</td><td class="r">${R(a.value)}</td></tr>`).join("");
+
+  // quality
+  const t = m.reading.text || {}, o2 = m.reading.ocr || {};
+  const rows = [
+    ["Digital bills read exactly", `${t.exact} of ${t.bills}`],
+    ["Scanned bills read exactly (OCR)", `${o2.exact} of ${o2.bills}`],
+    ["Sent to a person because a check failed", `${m.needs_review}`],
+    ["Misread and trusted anyway", `${(t.wrong_but_trusted || 0) + (o2.wrong_but_trusted || 0)}`],
+    ["Wrong bills found", `${m.planted_bills_found} of ${m.bills_with_planted_errors}`],
+    ["Correct bills flagged by mistake", `${m.bills_flagged - m.bills_flagged_correctly}`],
+    ["Overcharge found vs planted", `${R(m.found_overcharge)} of ${R(m.planted_overcharge)}`],
+  ];
+  document.getElementById("quality").innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="r"><b>${v}</b></td></tr>`).join("");
+})().catch(e => { document.getElementById("kpis").innerHTML = `<div class="kpi">Could not load the results: ${esc(e)}</div>`; });
+</script>
+</body>
+</html>

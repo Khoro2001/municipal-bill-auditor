@@ -16,6 +16,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: write          # publishes the month's results
     services:
@@ -36,7 +37,8 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr poppler-utils
       - run: pip install -r requirements-dev.txt
       - name: Tests (tariffs, bill reading incl. OCR, audit rules, warehouse, API)
-        run: python -m pytest -q tests
+        timeout-minutes: 20
+        run: python -m pytest -v --durations=10 tests
       - name: Create the warehouse
         run: |
           psql "host=localhost user=postgres password=postgres" -c "CREATE DATABASE bills"

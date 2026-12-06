@@ -1,0 +1,115 @@
+table property_scorecard
+	lineageTag: 85e1b010-2a57-5304-952e-3a3285478107
+
+	column property_id
+		dataType: string
+		lineageTag: c5397e2e-2e1e-5e7b-acfe-0609ac711a25
+		summarizeBy: none
+		sourceColumn: property_id
+
+		annotation SummarizationSetBy = User
+
+	column name
+		dataType: string
+		lineageTag: c5c04295-c26f-517c-bf01-c748816806ee
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = User
+
+	column municipality
+		dataType: string
+		lineageTag: a1dd0958-a31a-514f-91f8-c5b40c287774
+		summarizeBy: none
+		sourceColumn: municipality
+
+		annotation SummarizationSetBy = User
+
+	column suburb
+		dataType: string
+		lineageTag: c748b050-a84a-5ee2-bea8-8aec3c03c646
+		summarizeBy: none
+		sourceColumn: suburb
+
+		annotation SummarizationSetBy = User
+
+	column use
+		dataType: string
+		lineageTag: 482184eb-d472-576e-9c7c-ebc5b911fafb
+		summarizeBy: none
+		sourceColumn: use
+
+		annotation SummarizationSetBy = User
+
+	column bills
+		dataType: int64
+		lineageTag: 78fe083f-50b3-50cb-9515-68a1451b5719
+		summarizeBy: none
+		sourceColumn: bills
+
+		annotation SummarizationSetBy = User
+
+	column bills_wrong
+		dataType: int64
+		lineageTag: 5ef8f7ed-0860-5a5d-b20f-5dd96030de68
+		summarizeBy: none
+		sourceColumn: bills_wrong
+
+		annotation SummarizationSetBy = User
+
+	column billed
+		dataType: double
+		formatString: R #,0
+		lineageTag: 801083e1-6896-5ab2-aebf-8bb72ff38fdf
+		summarizeBy: none
+		sourceColumn: billed
+
+		annotation SummarizationSetBy = User
+
+	column overcharge
+		dataType: double
+		formatString: R #,0
+		lineageTag: 44477607-5389-573d-9497-d2858714c486
+		summarizeBy: none
+		sourceColumn: overcharge
+
+		annotation SummarizationSetBy = User
+
+	column advisory_savings
+		dataType: double
+		formatString: R #,0
+		lineageTag: 84452c03-e43d-5bd4-865d-f171fbc9c442
+		summarizeBy: none
+		sourceColumn: advisory_savings
+
+		annotation SummarizationSetBy = User
+
+	column disputes_open
+		dataType: int64
+		lineageTag: 11a7aa6c-acf9-5b93-a7d1-cf6dd3cdd7c2
+		summarizeBy: none
+		sourceColumn: disputes_open
+
+		annotation SummarizationSetBy = User
+
+	column credited
+		dataType: double
+		formatString: R #,0
+		lineageTag: 619f1b58-ace9-5c7e-9937-60cc14d1ea4c
+		summarizeBy: none
+		sourceColumn: credited
+
+		annotation SummarizationSetBy = User
+
+	partition property_scorecard = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/municipal-bill-auditor/main/data/property_scorecard.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"property_id", "name", "municipality", "suburb", "use", "bills", "bills_wrong", "billed", "overcharge", "advisory_savings", "disputes_open", "credited"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"property_id", type text}, {"name", type text}, {"municipality", type text}, {"suburb", type text}, {"use", type text}, {"bills", Int64.Type}, {"bills_wrong", Int64.Type}, {"billed", type number}, {"overcharge", type number}, {"advisory_savings", type number}, {"disputes_open", Int64.Type}, {"credited", type number}}, "en-US")
+				in
+				    Typed
+

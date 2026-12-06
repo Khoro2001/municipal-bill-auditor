@@ -1,11 +1,11 @@
 error_type,title,municipality,bills,properties,impact
 estimated_overbilling,Estimated reading far above real use,JHB,12,3,345142.58
-wrong_tariff,Charged on the wrong electricity tariff,CPT,14,3,220530.57
+wrong_tariff,Charged on the wrong electricity tariff,CPT,14,3,298548.44
 post_sale_billing,Billed after the property was sold,JHB,3,1,209039.61
 meter_mismatch,Billed on another meter,JHB,4,4,119291.38
 post_sale_billing,Billed after the property was sold,CPT,2,1,74590.09
 estimated_overbilling,Estimated reading far above real use,CPT,8,2,66446.81
-meter_mismatch,Billed on another meter,CPT,1,1,51701.96
+meter_mismatch,Billed on another meter,CPT,1,1,31949.04
 valuation_error,Property rates on the wrong valuation,JHB,10,2,31416.30
 valuation_error,Property rates on the wrong valuation,CPT,5,1,21589.00
 wrong_season,Winter rates charged in a summer month,JHB,9,3,11026.57

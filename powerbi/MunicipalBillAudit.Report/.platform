@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MunicipalBillAudit"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e3ca2343-854f-50c2-8709-256c03d4046f"
+  }
+}
