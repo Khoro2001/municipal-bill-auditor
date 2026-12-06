@@ -1,0 +1,3 @@
+bill_id,municipality,read_method,read_confidence,account_no,total
+CPT-07-2026-07,CPT,ocr,0.800,8685632353,32726.31
+CPT-08-2026-10,CPT,ocr,0.800,8789285214,37462.36

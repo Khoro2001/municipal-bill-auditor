@@ -203,6 +203,7 @@ def generate(props: list[Property], seed: int = 7) -> list[Bill]:
             present += [k for k in ("wrong_tariff", "sanitation_band", "valuation_error", "vat_on_rates") if k in issues]
             present += [k for k in one_offs if once[k] == m and (k != "meter_mismatch" or elec_meter != p.elec_meter)]
             if "post_sale_billing" in present:
+                present = ["post_sale_billing"]      # the whole bill belongs to the new owner; nothing else matters
                 excess = total                       # none of it is owed by the former owner
             else:
                 if months_covered > 1:               # a fair catch-up spreads the backlog over its months
@@ -218,7 +219,7 @@ def generate(props: list[Property], seed: int = 7) -> list[Bill]:
             bills.append(Bill(
                 bill_id=f"{p.property_id}-{month}", property_id=p.property_id, municipality=p.municipality,
                 account_no=p.account_no, month=month, period_from=start.isoformat(), period_to=end.isoformat(),
-                bill_date=(end + timedelta(days=10)).isoformat(), due_date=(end + timedelta(days=25)).isoformat(),
+                bill_date=(end + timedelta(days=5)).isoformat(), due_date=(end + timedelta(days=20)).isoformat(),
                 address=f"{p.name}, {p.suburb}", electricity=elec, water=water, lines=line_dicts,
                 vat=vat, total=total, truth=truth))
     return bills

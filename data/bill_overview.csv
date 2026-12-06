@@ -1,0 +1,171 @@
+bill_id,property_id,property_name,suburb,use,municipality,month,total,expected_total,overcharge,status,elec_reading,read_method,needs_review,error_types
+CPT-01-2026-07,CPT-01,Tokai Office B,Tokai,office,CPT,2026-07-01,43241.36,43241.36,0.00,ok,A,text,false,
+CPT-01-2026-08,CPT-01,Tokai Office B,Tokai,office,CPT,2026-08-01,44628.89,44628.89,0.00,ok,A,text,false,
+CPT-01-2026-09,CPT-01,Tokai Office B,Tokai,office,CPT,2026-09-01,41311.35,41311.35,0.00,ok,A,text,false,
+CPT-01-2026-10,CPT-01,Tokai Office B,Tokai,office,CPT,2026-10-01,41313.51,41313.51,0.00,ok,A,text,false,
+CPT-01-2026-11,CPT-01,Tokai Office B,Tokai,office,CPT,2026-11-01,40362.67,40362.67,0.00,ok,A,text,false,
+CPT-02-2026-07,CPT-02,Green Point Office House,Green Point,office,CPT,2026-07-01,41961.26,37643.46,4317.80,overcharged,A,text,false,valuation_error
+CPT-02-2026-08,CPT-02,Green Point Office House,Green Point,office,CPT,2026-08-01,41715.74,37397.94,4317.80,overcharged,A,ocr,false,valuation_error
+CPT-02-2026-09,CPT-02,Green Point Office House,Green Point,office,CPT,2026-09-01,40018.41,35700.61,4317.80,overcharged,A,ocr,false,valuation_error
+CPT-02-2026-10,CPT-02,Green Point Office House,Green Point,office,CPT,2026-10-01,39278.22,34960.42,4317.80,overcharged,A,text,false,valuation_error
+CPT-02-2026-11,CPT-02,Green Point Office House,Green Point,office,CPT,2026-11-01,38739.26,34421.46,4317.80,overcharged,A,text,false,valuation_error
+CPT-03-2026-07,CPT-03,Epping Office House,Epping,office,CPT,2026-07-01,44383.91,44383.91,0.00,ok,A,text,false,
+CPT-03-2026-08,CPT-03,Epping Office House,Epping,office,CPT,2026-08-01,38981.06,38981.06,0.00,ok,A,ocr,false,
+CPT-03-2026-09,CPT-03,Epping Office House,Epping,office,CPT,2026-09-01,40972.79,40972.79,0.00,ok,A,text,false,
+CPT-03-2026-10,CPT-03,Epping Office House,Epping,office,CPT,2026-10-01,38127.24,0.00,38127.24,overcharged,A,text,false,post_sale_billing
+CPT-03-2026-11,CPT-03,Epping Office House,Epping,office,CPT,2026-11-01,36462.85,0.00,36462.85,overcharged,A,ocr,false,post_sale_billing
+CPT-04-2026-07,CPT-04,Woodstock Retail Centre,Woodstock,retail,CPT,2026-07-01,29371.17,29371.17,0.00,ok,A,text,false,
+CPT-04-2026-08,CPT-04,Woodstock Retail Centre,Woodstock,retail,CPT,2026-08-01,29360.85,29360.85,0.00,ok,A,text,false,
+CPT-04-2026-09,CPT-04,Woodstock Retail Centre,Woodstock,retail,CPT,2026-09-01,28314.08,28314.08,0.00,ok,A,text,false,
+CPT-04-2026-10,CPT-04,Woodstock Retail Centre,Woodstock,retail,CPT,2026-10-01,26405.93,26405.93,0.00,ok,A,text,false,
+CPT-04-2026-11,CPT-04,Woodstock Retail Centre,Woodstock,retail,CPT,2026-11-01,26418.37,26418.37,0.00,ok,A,ocr,false,
+CPT-05-2026-07,CPT-05,Epping Retail Centre,Epping,retail,CPT,2026-07-01,22514.04,22514.04,0.00,ok,A,ocr,false,
+CPT-05-2026-08,CPT-05,Epping Retail Centre,Epping,retail,CPT,2026-08-01,31236.96,22488.53,8748.43,overcharged,E,text,false,estimated_overbilling
+CPT-05-2026-09,CPT-05,Epping Retail Centre,Epping,retail,CPT,2026-09-01,28645.65,20093.37,8552.28,overcharged,E,text,false,estimated_overbilling
+CPT-05-2026-10,CPT-05,Epping Retail Centre,Epping,retail,CPT,2026-10-01,29302.92,20967.06,8335.86,overcharged,E,text,false,estimated_overbilling
+CPT-05-2026-11,CPT-05,Epping Retail Centre,Epping,retail,CPT,2026-11-01,27338.25,22292.76,5045.49,overcharged,E,text,false,estimated_overbilling
+CPT-06-2026-07,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-07-01,43095.55,43095.55,0.00,ok,A,text,false,
+CPT-06-2026-08,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-08-01,41888.27,41888.27,0.00,ok,A,text,false,
+CPT-06-2026-09,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-09-01,42684.22,42684.22,0.00,ok,A,text,false,
+CPT-06-2026-10,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-10-01,41275.92,41275.92,0.00,ok,A,ocr,false,
+CPT-06-2026-11,CPT-06,Century City Restaurant B,Century City,restaurant,CPT,2026-11-01,42163.16,42163.16,0.00,ok,A,text,false,
+CPT-07-2026-07,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-07-01,32726.31,,0.00,needs_review,A,ocr,true,
+CPT-07-2026-08,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-08-01,33652.99,29290.54,4362.45,overcharged,A,text,false,wrong_tariff
+CPT-07-2026-09,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-09-01,29668.35,27292.35,2376.00,overcharged,A,text,false,wrong_tariff
+CPT-07-2026-10,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-10-01,31033.49,28036.33,2997.16,overcharged,A,text,false,wrong_tariff
+CPT-07-2026-11,CPT-07,Paarden Eiland Retail C,Paarden Eiland,retail,CPT,2026-11-01,30917.13,27718.41,3198.72,overcharged,A,text,false,"duplicate_charge, wrong_tariff"
+CPT-08-2026-07,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-07-01,38858.98,38858.98,0.00,ok,A,text,false,
+CPT-08-2026-08,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-08-01,39543.20,39543.20,0.00,ok,A,text,false,
+CPT-08-2026-09,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-09-01,38251.51,38251.51,0.00,ok,A,text,false,
+CPT-08-2026-10,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-10-01,37462.36,,0.00,needs_review,A,ocr,true,
+CPT-08-2026-11,CPT-08,Tokai Medical Suites C,Tokai,medical suites,CPT,2026-11-01,37767.22,36917.22,850.00,overcharged,A,text,false,arithmetic
+CPT-09-2026-07,CPT-09,Durbanville Retail B,Durbanville,retail,CPT,2026-07-01,19889.69,19889.69,0.00,ok,A,text,false,
+CPT-09-2026-08,CPT-09,Durbanville Retail B,Durbanville,retail,CPT,2026-08-01,28006.48,21073.10,6933.38,overcharged,E,ocr,false,estimated_overbilling
+CPT-09-2026-09,CPT-09,Durbanville Retail B,Durbanville,retail,CPT,2026-09-01,29009.11,18697.25,10311.86,overcharged,E,ocr,false,estimated_overbilling
+CPT-09-2026-10,CPT-09,Durbanville Retail B,Durbanville,retail,CPT,2026-10-01,28520.56,18698.82,9821.74,overcharged,E,text,false,estimated_overbilling
+CPT-09-2026-11,CPT-09,Durbanville Retail B,Durbanville,retail,CPT,2026-11-01,27635.57,18937.80,8697.77,overcharged,E,text,false,estimated_overbilling
+CPT-10-2026-07,CPT-10,Observatory Warehouse C,Observatory,warehouse,CPT,2026-07-01,35963.63,29028.28,6935.35,overcharged,A,ocr,false,wrong_tariff
+CPT-10-2026-08,CPT-10,Observatory Warehouse C,Observatory,warehouse,CPT,2026-08-01,37273.09,29713.42,7559.67,overcharged,A,text,false,wrong_tariff
+CPT-10-2026-09,CPT-10,Observatory Warehouse C,Observatory,warehouse,CPT,2026-09-01,33470.47,27708.07,5762.40,overcharged,A,text,false,wrong_tariff
+CPT-10-2026-10,CPT-10,Observatory Warehouse C,Observatory,warehouse,CPT,2026-10-01,34731.38,28458.18,6273.20,overcharged,A,text,false,wrong_tariff
+CPT-10-2026-11,CPT-10,Observatory Warehouse C,Observatory,warehouse,CPT,2026-11-01,34499.22,28229.18,6270.04,overcharged,A,text,false,wrong_tariff
+CPT-11-2026-07,CPT-11,Century City Office Centre,Century City,office,CPT,2026-07-01,35051.27,30216.46,4834.81,overcharged,A,text,false,duplicate_charge
+CPT-11-2026-08,CPT-11,Century City Office Centre,Century City,office,CPT,2026-08-01,28920.27,28920.27,0.00,ok,A,text,false,
+CPT-11-2026-09,CPT-11,Century City Office Centre,Century City,office,CPT,2026-09-01,27127.46,27127.46,0.00,ok,A,ocr,false,
+CPT-11-2026-10,CPT-11,Century City Office Centre,Century City,office,CPT,2026-10-01,28503.94,28503.94,0.00,ok,A,ocr,false,
+CPT-11-2026-11,CPT-11,Century City Office Centre,Century City,office,CPT,2026-11-01,26314.62,26314.62,0.00,ok,A,ocr,false,
+CPT-12-2026-07,CPT-12,Tokai Warehouse C,Tokai,warehouse,CPT,2026-07-01,12964.19,12964.19,0.00,ok,A,text,false,
+CPT-12-2026-08,CPT-12,Tokai Warehouse C,Tokai,warehouse,CPT,2026-08-01,13136.32,13136.32,0.00,ok,A,text,false,
+CPT-12-2026-09,CPT-12,Tokai Warehouse C,Tokai,warehouse,CPT,2026-09-01,12882.37,12882.37,0.00,ok,A,text,false,
+CPT-12-2026-10,CPT-12,Tokai Warehouse C,Tokai,warehouse,CPT,2026-10-01,12589.88,12589.88,0.00,ok,A,ocr,false,
+CPT-12-2026-11,CPT-12,Tokai Warehouse C,Tokai,warehouse,CPT,2026-11-01,12770.12,12770.12,0.00,ok,A,text,false,
+CPT-13-2026-07,CPT-13,Woodstock Restaurant Centre,Woodstock,restaurant,CPT,2026-07-01,167661.62,64257.71,103403.91,overcharged,A,text,false,"meter_mismatch, wrong_tariff"
+CPT-13-2026-08,CPT-13,Woodstock Restaurant Centre,Woodstock,restaurant,CPT,2026-08-01,97044.07,63131.07,33913.00,overcharged,A,text,false,wrong_tariff
+CPT-13-2026-09,CPT-13,Woodstock Restaurant Centre,Woodstock,restaurant,CPT,2026-09-01,89854.31,59583.09,30271.22,overcharged,A,text,false,wrong_tariff
+CPT-13-2026-10,CPT-13,Woodstock Restaurant Centre,Woodstock,restaurant,CPT,2026-10-01,87741.77,58917.81,28823.96,overcharged,A,text,false,wrong_tariff
+CPT-13-2026-11,CPT-13,Woodstock Restaurant Centre,Woodstock,restaurant,CPT,2026-11-01,90729.70,60291.37,30438.33,overcharged,A,ocr,false,wrong_tariff
+CPT-14-2026-07,CPT-14,Claremont Retail Centre,Claremont,retail,CPT,2026-07-01,23149.52,22539.62,609.90,overcharged,A,text,false,vat_on_rates
+CPT-14-2026-08,CPT-14,Claremont Retail Centre,Claremont,retail,CPT,2026-08-01,24499.44,23889.53,609.91,overcharged,A,text,false,vat_on_rates
+CPT-14-2026-09,CPT-14,Claremont Retail Centre,Claremont,retail,CPT,2026-09-01,21602.38,20992.48,609.90,overcharged,A,text,false,vat_on_rates
+CPT-14-2026-10,CPT-14,Claremont Retail Centre,Claremont,retail,CPT,2026-10-01,21435.14,20825.23,609.91,overcharged,A,text,false,vat_on_rates
+CPT-14-2026-11,CPT-14,Claremont Retail Centre,Claremont,retail,CPT,2026-11-01,22190.76,21580.85,609.91,overcharged,A,text,false,vat_on_rates
+JHB-01-2026-07,JHB-01,Booysens Office Court,Booysens,office,JHB,2026-07-01,112461.07,112461.07,0.00,ok,A,text,false,
+JHB-01-2026-08,JHB-01,Booysens Office Court,Booysens,office,JHB,2026-08-01,115269.76,114245.74,1024.02,overcharged,A,text,false,duplicate_charge
+JHB-01-2026-09,JHB-01,Booysens Office Court,Booysens,office,JHB,2026-09-01,110462.67,110462.67,0.00,ok,A,text,false,
+JHB-01-2026-10,JHB-01,Booysens Office Court,Booysens,office,JHB,2026-10-01,108935.90,108935.90,0.00,ok,A,text,false,
+JHB-01-2026-11,JHB-01,Booysens Office Court,Booysens,office,JHB,2026-11-01,108102.94,108102.94,0.00,ok,A,text,false,
+JHB-02-2026-07,JHB-02,Germiston Road Restaurant C,Germiston Road,restaurant,JHB,2026-07-01,94196.77,89520.38,4676.39,overcharged,A,text,false,valuation_error
+JHB-02-2026-08,JHB-02,Germiston Road Restaurant C,Germiston Road,restaurant,JHB,2026-08-01,96633.67,91957.28,4676.39,overcharged,A,ocr,false,valuation_error
+JHB-02-2026-09,JHB-02,Germiston Road Restaurant C,Germiston Road,restaurant,JHB,2026-09-01,84884.01,78733.43,6150.58,overcharged,A,text,false,"valuation_error, wrong_season"
+JHB-02-2026-10,JHB-02,Germiston Road Restaurant C,Germiston Road,restaurant,JHB,2026-10-01,92225.17,85881.87,6343.30,overcharged,A,text,false,"valuation_error, wrong_season"
+JHB-02-2026-11,JHB-02,Germiston Road Restaurant C,Germiston Road,restaurant,JHB,2026-11-01,90793.87,84529.47,6264.40,overcharged,A,text,false,"valuation_error, wrong_season"
+JHB-03-2026-07,JHB-03,Parktown Restaurant A,Parktown,restaurant,JHB,2026-07-01,84952.78,84952.78,0.00,ok,A,ocr,false,
+JHB-03-2026-08,JHB-03,Parktown Restaurant A,Parktown,restaurant,JHB,2026-08-01,117654.09,91256.56,26397.53,overcharged,E,text,false,estimated_overbilling
+JHB-03-2026-09,JHB-03,Parktown Restaurant A,Parktown,restaurant,JHB,2026-09-01,122340.14,77049.20,45290.94,overcharged,E,ocr,false,estimated_overbilling
+JHB-03-2026-10,JHB-03,Parktown Restaurant A,Parktown,restaurant,JHB,2026-10-01,139008.92,83792.49,55216.43,overcharged,E,text,false,estimated_overbilling
+JHB-03-2026-11,JHB-03,Parktown Restaurant A,Parktown,restaurant,JHB,2026-11-01,112066.58,78287.64,33778.94,overcharged,E,text,false,estimated_overbilling
+JHB-04-2026-07,JHB-04,Melville Restaurant Court,Melville,restaurant,JHB,2026-07-01,67656.77,67656.77,0.00,ok,A,ocr,false,
+JHB-04-2026-08,JHB-04,Melville Restaurant Court,Melville,restaurant,JHB,2026-08-01,48872.67,48872.67,0.00,ok,E,text,false,
+JHB-04-2026-09,JHB-04,Melville Restaurant Court,Melville,restaurant,JHB,2026-09-01,45496.87,0.00,45496.87,overcharged,E,text,false,post_sale_billing
+JHB-04-2026-10,JHB-04,Melville Restaurant Court,Melville,restaurant,JHB,2026-10-01,102022.99,0.00,102022.99,overcharged,A,text,false,post_sale_billing
+JHB-04-2026-11,JHB-04,Melville Restaurant Court,Melville,restaurant,JHB,2026-11-01,61519.75,0.00,61519.75,overcharged,A,text,false,post_sale_billing
+JHB-05-2026-07,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-07-01,90485.95,90485.95,0.00,ok,A,ocr,false,
+JHB-05-2026-08,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-08-01,90817.28,90817.28,0.00,ok,A,ocr,false,
+JHB-05-2026-09,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-09-01,84647.09,83732.28,914.81,overcharged,A,text,false,wrong_season
+JHB-05-2026-10,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-10-01,87093.96,86113.46,980.50,overcharged,A,ocr,false,wrong_season
+JHB-05-2026-11,JHB-05,Sandton Office Park,Sandton,office,JHB,2026-11-01,82480.41,81608.62,871.79,overcharged,A,ocr,false,wrong_season
+JHB-06-2026-07,JHB-06,Parktown Office Centre,Parktown,office,JHB,2026-07-01,102853.79,102853.79,0.00,ok,A,text,false,
+JHB-06-2026-08,JHB-06,Parktown Office Centre,Parktown,office,JHB,2026-08-01,139385.74,101272.52,38113.22,overcharged,E,ocr,false,estimated_overbilling
+JHB-06-2026-09,JHB-06,Parktown Office Centre,Parktown,office,JHB,2026-09-01,134498.66,98632.21,35866.45,overcharged,E,text,false,estimated_overbilling
+JHB-06-2026-10,JHB-06,Parktown Office Centre,Parktown,office,JHB,2026-10-01,138666.13,96389.31,42276.82,overcharged,E,text,false,"arithmetic, estimated_overbilling"
+JHB-06-2026-11,JHB-06,Parktown Office Centre,Parktown,office,JHB,2026-11-01,127844.12,100210.85,27633.27,overcharged,E,text,false,estimated_overbilling
+JHB-07-2026-07,JHB-07,Randburg Office A,Randburg,office,JHB,2026-07-01,41090.36,41090.36,0.00,ok,A,text,false,
+JHB-07-2026-08,JHB-07,Randburg Office A,Randburg,office,JHB,2026-08-01,39420.92,39420.92,0.00,ok,A,text,false,
+JHB-07-2026-09,JHB-07,Randburg Office A,Randburg,office,JHB,2026-09-01,34146.78,34146.78,0.00,ok,A,text,false,
+JHB-07-2026-10,JHB-07,Randburg Office A,Randburg,office,JHB,2026-10-01,35737.92,35737.92,0.00,ok,A,text,false,
+JHB-07-2026-11,JHB-07,Randburg Office A,Randburg,office,JHB,2026-11-01,34254.62,34254.62,0.00,ok,A,text,false,
+JHB-08-2026-07,JHB-08,Parktown Retail B,Parktown,retail,JHB,2026-07-01,20320.23,19070.23,1250.00,overcharged,A,text,false,arithmetic
+JHB-08-2026-08,JHB-08,Parktown Retail B,Parktown,retail,JHB,2026-08-01,13047.33,13047.33,0.00,ok,E,text,false,
+JHB-08-2026-09,JHB-08,Parktown Retail B,Parktown,retail,JHB,2026-09-01,13349.91,13349.91,0.00,ok,E,text,false,
+JHB-08-2026-10,JHB-08,Parktown Retail B,Parktown,retail,JHB,2026-10-01,36120.07,34779.34,1340.73,overcharged,A,text,false,catch_up_block_error
+JHB-08-2026-11,JHB-08,Parktown Retail B,Parktown,retail,JHB,2026-11-01,17401.15,17401.15,0.00,ok,A,text,false,
+JHB-09-2026-07,JHB-09,Bryanston Restaurant Park,Bryanston,restaurant,JHB,2026-07-01,61629.32,61629.32,0.00,ok,A,text,false,
+JHB-09-2026-08,JHB-09,Bryanston Restaurant Park,Bryanston,restaurant,JHB,2026-08-01,65578.35,64728.35,850.00,overcharged,A,text,false,arithmetic
+JHB-09-2026-09,JHB-09,Bryanston Restaurant Park,Bryanston,restaurant,JHB,2026-09-01,56899.91,56899.91,0.00,ok,A,text,false,
+JHB-09-2026-10,JHB-09,Bryanston Restaurant Park,Bryanston,restaurant,JHB,2026-10-01,59538.93,59538.93,0.00,ok,A,ocr,false,
+JHB-09-2026-11,JHB-09,Bryanston Restaurant Park,Bryanston,restaurant,JHB,2026-11-01,57421.42,57421.42,0.00,ok,A,text,false,
+JHB-10-2026-07,JHB-10,Booysens Restaurant House,Booysens,restaurant,JHB,2026-07-01,64237.44,64237.44,0.00,ok,A,text,false,
+JHB-10-2026-08,JHB-10,Booysens Restaurant House,Booysens,restaurant,JHB,2026-08-01,62600.69,62600.69,0.00,ok,A,text,false,
+JHB-10-2026-09,JHB-10,Booysens Restaurant House,Booysens,restaurant,JHB,2026-09-01,55160.24,55160.24,0.00,ok,A,text,false,
+JHB-10-2026-10,JHB-10,Booysens Restaurant House,Booysens,restaurant,JHB,2026-10-01,59283.82,59283.82,0.00,ok,A,text,false,
+JHB-10-2026-11,JHB-10,Booysens Restaurant House,Booysens,restaurant,JHB,2026-11-01,60790.95,60790.95,0.00,ok,A,text,false,
+JHB-11-2026-07,JHB-11,Germiston Road Office A,Germiston Road,office,JHB,2026-07-01,39639.19,38789.19,850.00,overcharged,A,ocr,false,arithmetic
+JHB-11-2026-08,JHB-11,Germiston Road Office A,Germiston Road,office,JHB,2026-08-01,38837.34,38837.34,0.00,ok,A,text,false,
+JHB-11-2026-09,JHB-11,Germiston Road Office A,Germiston Road,office,JHB,2026-09-01,35630.75,35630.75,0.00,ok,A,text,false,
+JHB-11-2026-10,JHB-11,Germiston Road Office A,Germiston Road,office,JHB,2026-10-01,37314.34,37314.34,0.00,ok,A,text,false,
+JHB-11-2026-11,JHB-11,Germiston Road Office A,Germiston Road,office,JHB,2026-11-01,54239.47,35633.59,18605.88,overcharged,A,text,false,meter_mismatch
+JHB-12-2026-07,JHB-12,Melville Office Centre,Melville,office,JHB,2026-07-01,55311.23,55311.23,0.00,ok,A,text,false,
+JHB-12-2026-08,JHB-12,Melville Office Centre,Melville,office,JHB,2026-08-01,54361.70,54361.70,0.00,ok,A,ocr,false,
+JHB-12-2026-09,JHB-12,Melville Office Centre,Melville,office,JHB,2026-09-01,45381.79,44237.89,1143.90,overcharged,A,text,false,wrong_season
+JHB-12-2026-10,JHB-12,Melville Office Centre,Melville,office,JHB,2026-10-01,50057.45,48792.40,1265.05,overcharged,A,text,false,wrong_season
+JHB-12-2026-11,JHB-12,Melville Office Centre,Melville,office,JHB,2026-11-01,44810.51,43689.10,1121.41,overcharged,A,text,false,wrong_season
+JHB-13-2026-07,JHB-13,Germiston Road Restaurant C,Germiston Road,restaurant,JHB,2026-07-01,54129.89,54129.89,0.00,ok,A,ocr,false,
+JHB-13-2026-08,JHB-13,Germiston Road Restaurant C,Germiston Road,restaurant,JHB,2026-08-01,53623.08,53623.08,0.00,ok,A,text,false,
+JHB-13-2026-09,JHB-13,Germiston Road Restaurant C,Germiston Road,restaurant,JHB,2026-09-01,87916.47,53898.16,34018.31,overcharged,A,text,false,meter_mismatch
+JHB-13-2026-10,JHB-13,Germiston Road Restaurant C,Germiston Road,restaurant,JHB,2026-10-01,53035.51,53035.51,0.00,ok,A,text,false,
+JHB-13-2026-11,JHB-13,Germiston Road Restaurant C,Germiston Road,restaurant,JHB,2026-11-01,52629.92,52629.92,0.00,ok,A,ocr,false,
+JHB-14-2026-07,JHB-14,Germiston Road Medical Suites House,Germiston Road,medical suites,JHB,2026-07-01,52972.29,52972.29,0.00,ok,A,text,false,
+JHB-14-2026-08,JHB-14,Germiston Road Medical Suites House,Germiston Road,medical suites,JHB,2026-08-01,53119.84,53119.84,0.00,ok,A,ocr,false,
+JHB-14-2026-09,JHB-14,Germiston Road Medical Suites House,Germiston Road,medical suites,JHB,2026-09-01,48625.44,48625.44,0.00,ok,A,ocr,false,
+JHB-14-2026-10,JHB-14,Germiston Road Medical Suites House,Germiston Road,medical suites,JHB,2026-10-01,49733.62,49733.62,0.00,ok,A,text,false,
+JHB-14-2026-11,JHB-14,Germiston Road Medical Suites House,Germiston Road,medical suites,JHB,2026-11-01,51497.22,51497.22,0.00,ok,A,ocr,false,
+JHB-15-2026-07,JHB-15,Sandton Retail Centre,Sandton,retail,JHB,2026-07-01,98617.97,98617.97,0.00,ok,A,text,false,
+JHB-15-2026-08,JHB-15,Sandton Retail Centre,Sandton,retail,JHB,2026-08-01,106134.11,99953.71,6180.40,overcharged,E,text,false,estimated_overbilling
+JHB-15-2026-09,JHB-15,Sandton Retail Centre,Sandton,retail,JHB,2026-09-01,108247.17,97848.78,10398.39,overcharged,E,ocr,false,estimated_overbilling
+JHB-15-2026-10,JHB-15,Sandton Retail Centre,Sandton,retail,JHB,2026-10-01,109944.49,96118.71,13825.78,overcharged,E,text,false,estimated_overbilling
+JHB-15-2026-11,JHB-15,Sandton Retail Centre,Sandton,retail,JHB,2026-11-01,109283.65,97869.24,11414.41,overcharged,E,ocr,false,estimated_overbilling
+JHB-16-2026-07,JHB-16,Parktown Retail B,Parktown,retail,JHB,2026-07-01,51146.81,49539.94,1606.87,overcharged,A,text,false,valuation_error
+JHB-16-2026-08,JHB-16,Parktown Retail B,Parktown,retail,JHB,2026-08-01,51323.69,49716.82,1606.87,overcharged,A,ocr,false,valuation_error
+JHB-16-2026-09,JHB-16,Parktown Retail B,Parktown,retail,JHB,2026-09-01,44626.89,41996.00,2630.89,overcharged,A,text,false,"duplicate_charge, valuation_error"
+JHB-16-2026-10,JHB-16,Parktown Retail B,Parktown,retail,JHB,2026-10-01,97998.10,45015.85,52982.25,overcharged,A,text,false,"meter_mismatch, valuation_error"
+JHB-16-2026-11,JHB-16,Parktown Retail B,Parktown,retail,JHB,2026-11-01,44868.54,43261.67,1606.87,overcharged,A,text,false,valuation_error
+JHB-17-2026-07,JHB-17,Randburg Office B,Randburg,office,JHB,2026-07-01,35701.80,34811.97,889.83,overcharged,A,text,false,sanitation_band
+JHB-17-2026-08,JHB-17,Randburg Office B,Randburg,office,JHB,2026-08-01,23844.42,22954.58,889.84,overcharged,E,text,false,sanitation_band
+JHB-17-2026-09,JHB-17,Randburg Office B,Randburg,office,JHB,2026-09-01,24898.66,22984.81,1913.85,overcharged,E,text,false,"duplicate_charge, sanitation_band"
+JHB-17-2026-10,JHB-17,Randburg Office B,Randburg,office,JHB,2026-10-01,48210.50,44980.72,3229.78,overcharged,A,text,false,"catch_up_block_error, sanitation_band"
+JHB-17-2026-11,JHB-17,Randburg Office B,Randburg,office,JHB,2026-11-01,31473.09,30583.26,889.83,overcharged,A,text,false,sanitation_band
+JHB-18-2026-07,JHB-18,Randburg Medical Suites B,Randburg,medical suites,JHB,2026-07-01,31862.95,31862.95,0.00,ok,A,text,false,
+JHB-18-2026-08,JHB-18,Randburg Medical Suites B,Randburg,medical suites,JHB,2026-08-01,33721.12,33721.12,0.00,ok,A,text,false,
+JHB-18-2026-09,JHB-18,Randburg Medical Suites B,Randburg,medical suites,JHB,2026-09-01,28617.65,28617.65,0.00,ok,A,text,false,
+JHB-18-2026-10,JHB-18,Randburg Medical Suites B,Randburg,medical suites,JHB,2026-10-01,42965.94,27674.13,15291.81,overcharged,A,ocr,false,meter_mismatch
+JHB-18-2026-11,JHB-18,Randburg Medical Suites B,Randburg,medical suites,JHB,2026-11-01,30742.28,30742.28,0.00,ok,A,text,false,
+JHB-19-2026-07,JHB-19,Sandton Restaurant Court,Sandton,restaurant,JHB,2026-07-01,61673.16,61673.16,0.00,ok,A,text,false,
+JHB-19-2026-08,JHB-19,Sandton Restaurant Court,Sandton,restaurant,JHB,2026-08-01,65835.76,65835.76,0.00,ok,A,text,false,
+JHB-19-2026-09,JHB-19,Sandton Restaurant Court,Sandton,restaurant,JHB,2026-09-01,52433.61,52433.61,0.00,ok,A,text,false,
+JHB-19-2026-10,JHB-19,Sandton Restaurant Court,Sandton,restaurant,JHB,2026-10-01,55300.04,55300.04,0.00,ok,A,text,false,
+JHB-19-2026-11,JHB-19,Sandton Restaurant Court,Sandton,restaurant,JHB,2026-11-01,53312.26,53312.26,0.00,ok,A,text,false,
+JHB-20-2026-07,JHB-20,Rosebank Warehouse House,Rosebank,warehouse,JHB,2026-07-01,30574.17,30574.17,0.00,ok,A,ocr,false,
+JHB-20-2026-08,JHB-20,Rosebank Warehouse House,Rosebank,warehouse,JHB,2026-08-01,30486.86,30486.86,0.00,ok,A,ocr,false,
+JHB-20-2026-09,JHB-20,Rosebank Warehouse House,Rosebank,warehouse,JHB,2026-09-01,29134.69,29134.69,0.00,ok,A,text,false,
+JHB-20-2026-10,JHB-20,Rosebank Warehouse House,Rosebank,warehouse,JHB,2026-10-01,28987.60,28987.60,0.00,ok,A,text,false,
+JHB-20-2026-11,JHB-20,Rosebank Warehouse House,Rosebank,warehouse,JHB,2026-11-01,26912.36,26912.36,0.00,ok,A,text,false,

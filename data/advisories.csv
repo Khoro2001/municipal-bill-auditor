@@ -1,0 +1,5 @@
+property_id,kind,month,detail,value,property_name,municipality
+CPT-08,cheaper_tariff,2026-11-01,"At 2,472 kWh a month, Small Power User 1 would have cost R65,968.33 instead of R82,527.54 over 5 months.",16559.21,Tokai Medical Suites C,CPT
+CPT-09,cheaper_tariff,2026-11-01,"At 2,040 kWh a month, Small Power User 1 would have cost R58,667.27 instead of R68,418.99 over 5 months.",9751.72,Durbanville Retail B,CPT
+JHB-08,possible_leak,2026-10-01,Water use of 179.8 kl is 4.7x the usual 38.5 kl. Check for a leak on the property's side of the meter.,9531.96,Parktown Retail B,JHB
+CPT-04,cheaper_tariff,2026-11-01,"At 2,007 kWh a month, Small Power User 1 would have cost R58,116.04 instead of R67,353.84 over 5 months.",9237.80,Woodstock Retail Centre,CPT

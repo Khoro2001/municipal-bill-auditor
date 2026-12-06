@@ -1,0 +1,69 @@
+{
+  "bills": 170,
+  "properties": 34,
+  "billed": 9100672.02,
+  "bills_with_planted_errors": 81,
+  "planted_overcharge": 1179096.73,
+  "found_overcharge": 1175263.99,
+  "bills_flagged": 80,
+  "bills_flagged_correctly": 80,
+  "planted_bills_found": 80,
+  "needs_review": 2,
+  "by_error_type": {
+    "arithmetic": {
+      "found": 5
+    },
+    "catch_up_block_error": {
+      "found": 2
+    },
+    "duplicate_charge": {
+      "found": 5
+    },
+    "estimated_overbilling": {
+      "found": 20
+    },
+    "meter_mismatch": {
+      "found": 5
+    },
+    "post_sale_billing": {
+      "found": 5
+    },
+    "sanitation_band": {
+      "found": 5
+    },
+    "valuation_error": {
+      "found": 15
+    },
+    "vat_on_rates": {
+      "found": 5
+    },
+    "wrong_season": {
+      "found": 9
+    },
+    "wrong_tariff": {
+      "missed": 1,
+      "found": 14
+    }
+  },
+  "reading": {
+    "text": {
+      "bills": 130,
+      "exact": 130,
+      "needs_review": 0,
+      "wrong_but_trusted": 0
+    },
+    "ocr": {
+      "bills": 40,
+      "exact": 39,
+      "needs_review": 2,
+      "wrong_but_trusted": 0
+    }
+  },
+  "scanned_bills": 40,
+  "runtime_s": {
+    "render": 16.2,
+    "read": 43.5,
+    "total": 60.0
+  },
+  "run_date": "2026-12-06"
+}

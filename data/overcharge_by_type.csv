@@ -1,0 +1,18 @@
+error_type,title,municipality,bills,properties,impact
+estimated_overbilling,Estimated reading far above real use,JHB,12,3,345142.58
+wrong_tariff,Charged on the wrong electricity tariff,CPT,14,3,220530.57
+post_sale_billing,Billed after the property was sold,JHB,3,1,209039.61
+meter_mismatch,Billed on another meter,JHB,4,4,119291.38
+post_sale_billing,Billed after the property was sold,CPT,2,1,74590.09
+estimated_overbilling,Estimated reading far above real use,CPT,8,2,66446.81
+meter_mismatch,Billed on another meter,CPT,1,1,51701.96
+valuation_error,Property rates on the wrong valuation,JHB,10,2,31416.30
+valuation_error,Property rates on the wrong valuation,CPT,5,1,21589.00
+wrong_season,Winter rates charged in a summer month,JHB,9,3,11026.57
+duplicate_charge,The same charge billed twice,CPT,2,2,5187.70
+sanitation_band,Sanitation charged for the wrong erf size,JHB,5,1,4449.20
+arithmetic,Total does not add up,JHB,4,4,4200.00
+catch_up_block_error,Catch-up charged in one month's tariff blocks,JHB,2,2,3608.52
+duplicate_charge,The same charge billed twice,JHB,3,3,3072.06
+vat_on_rates,VAT charged on property rates,CPT,5,1,3049.50
+arithmetic,Total does not add up,CPT,1,1,850.00
